@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 
 interface PixelIconProps {
@@ -19,9 +19,7 @@ export function DemoBaseIcon({
   grid = 25,
 }: PixelIconProps) {
   const [dots, setDots] = useState<Dot[]>([]);
-  const [hovered, setHovered] = useState(false);
   const [litDots, setLitDots] = useState<Set<number>>(new Set());
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   async function svgToDots(svgString: string, grid : number): Promise<Dot[]> {
     return new Promise((resolve) => {
@@ -60,23 +58,21 @@ export function DemoBaseIcon({
   }, [svgString, grid]);
 
   useEffect(() => {
-    if (dots.length > 0) {
-      intervalRef.current = setInterval(() => {
-        const count = Math.floor(Math.random() * 1) + 30;
-        const indices = new Set<number>();
-        while (indices.size < count) {
-          indices.add(Math.floor(Math.random() * dots.length));
-        }
-        setLitDots(indices);
-      }, 300);
-    } else {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      setLitDots(new Set());
-    }
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [hovered, dots]);
+    if (dots.length === 0) return;
+
+    const interval = setInterval(() => {
+      const count = Math.min(30, dots.length);
+      const indices = Array.from({ length: dots.length }, (_, index) => index);
+      // Partially shuffle to select unique dots in a bounded number of steps.
+      for (let index = 0; index < count; index++) {
+        const selected = index + Math.floor(Math.random() * (indices.length - index));
+        [indices[index], indices[selected]] = [indices[selected], indices[index]];
+      }
+      setLitDots(new Set(indices.slice(0, count)));
+    }, 300);
+
+    return () => clearInterval(interval);
+  }, [dots]);
 
   const step = 40 / grid;
   const r = step * 0.1;
@@ -87,8 +83,6 @@ export function DemoBaseIcon({
       height={size}
       viewBox="0 0 50 50"
       preserveAspectRatio="xMidYMid meet"
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
       style={{ cursor: 'arrow' }}
     >
       {dots.map((dot, i) => (

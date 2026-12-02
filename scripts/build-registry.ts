@@ -20,7 +20,7 @@ interface RegistryItem {
   registryDependencies: string[];
   dependencies: string[];
   devDependencies: string[];
-  files: { path: string; type: "registry:ui" }[];
+  files: { path: string; type: "registry:ui"; content: string }[];
 }
 
 interface Registry {
@@ -81,10 +81,12 @@ function generateRegistryItem(filename: string): RegistryItem {
     files: [
       {
         path: `icons/${filename}`,
+        content: fs.readFileSync(path.join(ICONS_DIR, filename), "utf8"),
         type: "registry:ui",
       },
       {
         path: "utils/base-icon.tsx",
+        content: fs.readFileSync(path.join(ICONS_DIR, "..", "utils", "base-icon.tsx"), "utf8"),
         type: "registry:ui",
       },
     ],
@@ -211,8 +213,8 @@ function generateRegistry(): void {
 
   const registry: Registry = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "itshover",
-    homepage: "https://itshover.com",
+    name: "grainly-icons",
+    homepage: "https://grainlyicons.abhii.space",
     items,
   };
 
