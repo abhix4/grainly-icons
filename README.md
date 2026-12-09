@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/grain.png" alt="Grainly icon" width="84" />
+</p>
+
 # Grainly Icons
 
 Grainly is a growing collection of pixel-inspired React icons based on [Lucide](https://lucide.dev/). Browse the collection, preview the pixel animation, and add individual icons to a project with the shadcn CLI.
