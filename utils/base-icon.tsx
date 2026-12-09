@@ -1,6 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+
+export const PixelIconCardHoverContext = createContext(false);
 
 interface PixelIconProps {
   svgString: string;
@@ -21,6 +23,8 @@ export function PixelIcon({
   const [dots, setDots] = useState<Dot[]>([]);
   const [hovered, setHovered] = useState(false);
   const [litDots, setLitDots] = useState<Set<number>>(new Set());
+  const cardHovered = useContext(PixelIconCardHoverContext);
+  const playing = hovered || cardHovered;
 
   async function svgToDots(svgString: string, grid : number): Promise<Dot[]> {
     return new Promise((resolve) => {
@@ -59,7 +63,7 @@ export function PixelIcon({
   }, [svgString, grid]);
 
   useEffect(() => {
-    if (!hovered || dots.length === 0) return;
+    if (!playing || dots.length === 0) return;
 
     const interval = setInterval(() => {
       const count = Math.min(30, dots.length);
@@ -73,7 +77,7 @@ export function PixelIcon({
     }, 300);
 
     return () => clearInterval(interval);
-  }, [hovered, dots]);
+  }, [playing, dots]);
 
   const step = 40 / grid;
   const r = step * 0.35;
@@ -98,7 +102,7 @@ export function PixelIcon({
           cy={dot.cy}
           r={r}
           animate={{
-            fill: hovered
+            fill: playing
               ? litDots.has(i)
                 ? '#b7b7b7'
                 : '#000000'

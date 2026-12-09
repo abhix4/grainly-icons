@@ -1,7 +1,11 @@
 'use client'
 import type { ElementType } from "react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { motion, useReducedMotion } from "motion/react";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
+import { PixelIconCardHoverContext } from "@/utils/base-icon";
+import { useState } from "react";
+import { usePackageManager } from "@/components/package-manager-provider";
+import { getInstallCommand } from "@/lib/package-manager";
 
 interface IconBoxProps {
     icon: ElementType;
@@ -10,33 +14,48 @@ interface IconBoxProps {
 
 export default function IconBox({ icon: Icon, title }: IconBoxProps){
     const {copy, copiedText, error} = useCopyToClipboard()
+    const { packageManager } = usePackageManager();
+    const reducedMotion = useReducedMotion()
+    const [cardHovered, setCardHovered] = useState(false)
+    const rotation = [...title].reduce((sum, character) => sum + character.charCodeAt(0), 0) % 2 === 0 ? -1.5 : 1.5
     return (
-        <div>
-            <div className="group ring ring-gray-100 hover:ring-[#5FB0E8] relative flex items-center justify-center flex-col py-4">
+        <div className="grainly-icon-card">
+            <motion.div
+                className="grainly-icon-stage"
+                data-copied={copiedText ? "true" : undefined}
+                whileHover={reducedMotion ? undefined : { y: -6, scale: 1.025, rotate: rotation }}
+                transition={{ type: "spring", stiffness: 720, damping: 18, mass: 0.38 }}
+                onHoverStart={() => setCardHovered(true)}
+                onHoverEnd={() => setCardHovered(false)}
+            >
+                <PixelIconCardHoverContext.Provider value={cardHovered}>
                 <Icon />
-                <p className="lowercase text-gray-400 text-sm">{title}</p>
-
-
-                 <Tooltip>
-                    <TooltipTrigger asChild>
-                        <button type="button" aria-label={`Copy installation command for ${title}`} className="absolute top-3 right-3 rounded-sm bg-gray-100 hover:bg-gray-200 p-1 cursor-pointer opacity-100 md:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5FB0E8]" onClick={() => copy(`pnpm dlx shadcn@latest add "https://grainlyicons.abhii.space/r/${title}.json"`)}>
-                          {
-                            copiedText ? <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-check-icon lucide-check"><path d="M20 6 9 17l-5-5"/></svg> :   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className=" lucide lucide-terminal-icon lucide-terminal"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>
-                          }
-                        </button>
-                    </TooltipTrigger>
-                    <TooltipContent className="bg-[#5FB0E8]">
-                        <p>Copy <code className="bg-[#5FB0E8]/50">shadcn/cli</code> command</p>
-                    </TooltipContent>
-                </Tooltip>
+                </PixelIconCardHoverContext.Provider>
+                <p>{title}</p>
+                <motion.button
+                    type="button"
+                    className="grainly-copy-button"
+                    aria-label={`Copy installation command for ${title}`}
+                    title={`Copy shadcn command for ${title}`}
+                    onClick={() => copy(getInstallCommand(packageManager, `https://grainlyicons.abhii.space/r/${title}.json`))}
+                    initial={false}
+                    whileTap={reducedMotion ? undefined : { scale: 0.82, rotate: -8 }}
+                    transition={{ type: "spring", stiffness: 900, damping: 16, mass: 0.28 }}
+                >
+                    <span className="grainly-copy-icon" aria-hidden="true">
+                        <svg className="grainly-copy-sheets" viewBox="0 0 18 18" fill="none">
+                            <rect x="6" y="6" width="9" height="9" rx="1.75" />
+                            <path d="M11.5 3.75A1.75 1.75 0 0 0 9.75 2H4a2 2 0 0 0-2 2v5.75a1.75 1.75 0 0 0 1.75 1.75" />
+                        </svg>
+                        <svg className="grainly-copy-check" viewBox="0 0 18 18" fill="none">
+                            <path d="m4 9.25 3.25 3.25L14 5.75" />
+                        </svg>
+                    </span>
+                </motion.button>
                 <p role="status" className={error ? "mt-2 text-xs text-red-600" : "sr-only"}>
                     {error ?? (copiedText ? "Installation command copied" : "")}
                 </p>
-               
-                 
-            </div>
-
-          
+            </motion.div>
         </div>
     );
 }

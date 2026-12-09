@@ -1,21 +1,50 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Inter, Quicksand } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { PackageManagerProvider } from "@/components/package-manager-provider";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ui",
+  display: "optional",
+});
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  weight: ['400','500','600','700']
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-quicksand",
+  display: "optional",
 });
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://grainlyicons.abhii.space"),
   title: "Grainly",
   description: "Animated grainy icons",
+  openGraph: {
+    title: "Grainly",
+    description: "Animated grainy icons",
+    url: "/",
+    siteName: "Grainly",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1672,
+        height: 941,
+        alt: "Grainly icons",
+      },
+    ],
+    type: "website",
+  },
+  icons: {
+    icon: "/grain.png",
+    shortcut: "/grain.png",
+    apple: "/grain.png",
+  },
 };
 
 export default function RootLayout({
@@ -26,11 +55,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", bricolage.className, "font-sans", geist.variable)}
+      className={cn("h-full", "antialiased", inter.variable, quicksand.variable)}
     >
-      <body className="min-h-full bg-[#F3F3F2]/30 flex flex-col max-w-200 mx-auto pb-20 px-4">
+      <body className="min-h-full bg-[#fff]">
         <Navbar/>
-        <TooltipProvider>{children}</TooltipProvider>
+        <PackageManagerProvider>
+          <TooltipProvider>{children}</TooltipProvider>
+        </PackageManagerProvider>
       </body>
     </html>
   );

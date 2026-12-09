@@ -127,3 +127,928 @@
     @apply font-sans;
   }
 }
+
+:root {
+  --grainly-ink: #252324;
+  --grainly-muted: #77736f;
+  --grainly-blue: #5fb0e8;
+  --grainly-surface: #f7f7f5;
+  --font-display: var(--font-quicksand), Quicksand, sans-serif;
+  --font-sans: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: #fff;
+  color: var(--grainly-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+.grainly-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 58px;
+  background: rgb(255 255 255 / 0.86);
+  border-bottom: 1px solid rgb(37 35 36 / 0.085);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.grainly-nav-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+  height: 58px;
+  margin: 0 auto;
+  padding-inline: 40px;
+}
+
+.grainly-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  color: var(--grainly-ink);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+
+.grainly-brand-icon-wrap {
+  position: relative;
+  width: 36px;
+  height: 24px;
+  overflow: hidden;
+  flex: none;
+}
+
+.grainly-brand-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.grainly-nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: center;
+}
+
+.grainly-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 13px;
+  border-radius: 10px;
+  color: var(--grainly-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.grainly-nav-link:not(.grainly-nav-link-active):hover {
+  color: var(--grainly-ink);
+  background: rgb(37 35 36 / 0.04);
+}
+
+.grainly-nav-link-active {
+  color: var(--grainly-ink);
+}
+
+.grainly-nav-link-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 10px;
+  background: #efefed;
+  box-shadow: inset 0 0 0 1px rgb(37 35 36 / 0.045);
+}
+
+.grainly-nav-link-label {
+  position: relative;
+  z-index: 1;
+}
+
+.grainly-github {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 10px;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fff, #f3f2ef);
+  color: var(--grainly-ink);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 5px rgb(37 35 36 / 0.06);
+}
+
+.grainly-github:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #fff, 0 5px 10px rgb(37 35 36 / 0.09);
+}
+
+.grainly-github-separator {
+  width: 1px;
+  height: 12px;
+  margin-inline: 8px 7px;
+  background: rgb(37 35 36 / 0.12);
+}
+
+.grainly-hero {
+  position: relative;
+  min-height: 720px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 900px;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(37 35 36 / 0.07);
+}
+
+.grainly-hero-center {
+  position: absolute;
+  inset: 58px auto auto 50%;
+  width: min(calc(100% - 48px), 1120px);
+  min-height: calc(100% - 58px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 24px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.grainly-release {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  color: var(--grainly-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.grainly-headline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: clamp(3.25rem, 5.8vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+}
+
+.grainly-headline em {
+  display: inline-block;
+  color: var(--grainly-blue);
+  font-style: normal;
+  text-shadow: 0 5px 18px rgb(95 176 232 / 0.12);
+  transform: rotate(-2deg);
+}
+
+.grainly-description {
+  max-width: 520px;
+  margin: 22px 0 0;
+  color: #706c68;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.grainly-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  filter: drop-shadow(0 7px 14px rgb(37 35 36 / 0.08));
+}
+
+.grainly-library-link {
+  height: 44px;
+  border: 0;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 560;
+}
+
+.grainly-library-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding-inline: 20px;
+  border-radius: 9999px;
+  background: #252324;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.25);
+}
+
+.grainly-library-link svg {
+  width: 16px;
+  height: 16px;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+
+
+.grainly-icon-shelf {
+  position: absolute;
+  inset: auto 0 22px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(70px, 1fr));
+  gap: 10px;
+  align-items: end;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 40px;
+  border-top: 1px solid rgb(37 35 36 / 0.055);
+  padding-top: 22px;
+}
+
+.grainly-shelf-icon {
+  display: grid;
+  place-items: center;
+  height: 82px;
+  color: #252324;
+  opacity: 0.88;
+  border-radius: 18px;
+  background: rgb(247 247 245 / 0.82);
+  box-shadow: inset 0 0 0 1px rgb(37 35 36 / 0.055);
+  transform: rotate(-3deg);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.grainly-shelf-icon:nth-child(even) {
+  transform: translateY(-8px) rotate(4deg);
+}
+
+.grainly-shelf-icon:nth-child(3n) {
+  transform: translateY(5px) rotate(-7deg);
+}
+
+.grainly-shelf-icon:hover {
+  background: #eff4f7;
+  transform: translateY(-5px) rotate(0);
+}
+
+.grainly-shelf-icon svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.5;
+}
+
+.grainly-library {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 40px 120px;
+  scroll-margin-top: 58px;
+}
+
+.grainly-library-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgb(37 35 36 / 0.095);
+}
+
+.grainly-search {
+  display: inline-flex;
+  align-items: center;
+  width: 220px;
+  height: 42px;
+  padding: 4px 5px 4px 12px;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(37 35 36 / 0.055);
+  color: var(--grainly-muted);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.grainly-search:focus-within {
+  border-color: rgb(95 176 232 / 0.65);
+  box-shadow: 0 0 0 3px rgb(95 176 232 / 0.10), 0 5px 16px rgb(37 35 36 / 0.06);
+}
+
+.grainly-search svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grainly-search input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  outline: 0;
+  padding-inline: 8px;
+  background: transparent;
+  color: var(--grainly-ink);
+  font-size: 0.8125rem;
+}
+
+.grainly-search input::placeholder {
+  color: #aaa69f;
+}
+
+.grainly-search .grainly-count {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9999px;
+  background: #f0f0ed;
+  color: var(--grainly-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grainly-eyebrow {
+  margin: 0 0 7px;
+  color: var(--grainly-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grainly-library-head h2 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.grainly-library-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.grainly-library-tools .grainly-library-package-manager {
+  flex: none;
+  margin: 0;
+}
+
+.grainly-count {
+  margin: 0 0 2px;
+  color: var(--grainly-muted);
+  font-size: 0.8125rem;
+}
+
+.grainly-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.grainly-icon-card {
+  min-width: 0;
+}
+
+.grainly-icon-stage {
+  position: relative;
+  display: flex;
+  min-height: 150px;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 17px;
+  background: rgb(247 247 245 / 0.82);
+  box-shadow: inset 0 0 0 1px rgb(37 35 36 / 0.025);
+  cursor: default;
+  color: var(--grainly-ink);
+  appearance: none;
+  transition: none;
+}
+
+.grainly-icon-stage:hover {
+  border-color: rgb(95 176 232 / 0.55);
+  background: #fafdff;
+  box-shadow: 0 10px 24px rgb(37 35 36 / 0.07);
+}
+
+.grainly-icon-stage[data-copied="true"] {
+  border: 1px solid rgb(47 118 80 / 0.38);
+  background: #f2faf5;
+}
+
+.grainly-copy-button {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 8px;
+  background: #e4dfd6;
+  color: var(--grainly-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: none;
+}
+
+.grainly-icon-stage:hover .grainly-copy-button,
+.grainly-copy-button:focus-visible,
+.grainly-icon-stage[data-copied="true"] .grainly-copy-button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.grainly-copy-button:hover {
+  background: #dad4c9;
+}
+
+.grainly-copy-icon {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+.grainly-copy-icon svg {
+  grid-area: 1 / 1;
+  display: block;
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grainly-copy-check {
+  color: #2f7650;
+  opacity: 0;
+  transform: translateY(4px) scale(0.9);
+}
+
+.grainly-icon-stage[data-copied="true"] .grainly-copy-button {
+  background: #d9eedf;
+}
+
+.grainly-icon-stage[data-copied="true"] .grainly-copy-sheets {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.9);
+}
+
+.grainly-icon-stage[data-copied="true"] .grainly-copy-check {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.grainly-empty {
+  margin: 48px 0 0;
+  color: var(--grainly-muted);
+  text-align: center;
+}
+
+.grainly-docs {
+  min-height: calc(100vh - 58px);
+  width: min(100%, 660px);
+  margin: 0 auto;
+  padding: clamp(40px, 6.5vh, 68px) clamp(20px, 5vw, 28px) 120px;
+  font-family: var(--font-sans);
+}
+
+.grainly-docs-layout {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.grainly-docs-toc {
+  display: none;
+}
+
+.grainly-docs-toc p,
+.grainly-docs-toc a {
+  margin: 0;
+  padding-left: 14px;
+  color: var(--grainly-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.grainly-docs-toc p {
+  margin-bottom: 4px;
+  color: var(--grainly-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.grainly-docs-toc a:hover {
+  color: var(--grainly-ink);
+}
+
+.grainly-docs-header {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.grainly-docs-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.grainly-docs-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--grainly-muted);
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  line-height: 1.4;
+}
+
+.grainly-docs-subtitle code {
+  color: var(--grainly-ink);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.grainly-docs-lead {
+  max-width: 620px;
+  margin: 0;
+  color: var(--grainly-muted);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.grainly-docs-section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 0;
+  border-bottom: 0;
+  scroll-margin-top: 82px;
+}
+
+.grainly-docs-layout > article {
+  display: grid;
+  gap: 52px;
+  margin-top: 48px;
+}
+
+.grainly-docs-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.grainly-docs-section > p {
+  max-width: 620px;
+  margin: 0 0 18px;
+  color: var(--grainly-muted);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+.grainly-docs-section code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.grainly-package-manager {
+  display: flex;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 4px;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 9999px;
+  background: #f7f7f5;
+}
+
+.grainly-package-manager button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--grainly-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.grainly-package-manager button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--grainly-ink);
+  box-shadow: 0 1px 3px rgb(37 35 36 / 0.1);
+}
+
+.grainly-package-manager button:focus-visible {
+  outline: 2px solid var(--grainly-blue);
+  outline-offset: 2px;
+}
+
+.grainly-code-block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 48px 9px 14px;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 12px;
+  background: #f7f7f5;
+  overflow: hidden;
+}
+
+.grainly-code-block > code,
+.grainly-code-block pre {
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  color: #484542;
+  white-space: pre;
+  scrollbar-width: thin;
+}
+
+.grainly-code-block button {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 9999px;
+  background: #e4dfd6;
+  color: var(--grainly-ink);
+  cursor: pointer;
+}
+
+.grainly-code-block[data-copied="true"] button {
+  background: #d9eedf;
+  color: #2f7650;
+}
+
+.grainly-code-block[data-copied="true"] .grainly-copy-sheets {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.9);
+}
+
+.grainly-code-block[data-copied="true"] .grainly-copy-check {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.grainly-code-block .grainly-copy-icon {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.grainly-code-block .grainly-copy-icon svg {
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 180ms ease, transform 200ms ease;
+}
+
+.grainly-props {
+  overflow: hidden;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 12px;
+}
+
+.grainly-props > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgb(37 35 36 / 0.095);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+.grainly-props > div:last-child {
+  border-bottom: 0;
+}
+
+.grainly-props code {
+  color: var(--grainly-ink);
+  font-weight: 600;
+}
+
+.grainly-props span {
+  color: var(--grainly-muted);
+}
+
+.grainly-docs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 14px;
+  border: 1px solid rgb(37 35 36 / 0.095);
+  border-radius: 9999px;
+  color: var(--grainly-ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgb(37 35 36 / 0.055);
+}
+
+@media (min-width: 900px) {
+  .grainly-docs-toc {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 56px);
+    width: 168px;
+  }
+  .grainly-docs-toc nav {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: 168px;
+    align-items: start;
+    gap: 8px;
+    padding-left: 12px;
+    border-left: 1px solid rgb(37 35 36 / 0.09);
+  }
+  .grainly-docs-toc p {
+    margin: 0 0 4px;
+    padding: 0;
+  }
+  .grainly-docs-toc a {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 2px 0;
+  }
+  .grainly-docs-toc a[aria-current="location"] {
+    color: var(--grainly-ink);
+    font-weight: 680;
+  }
+}
+
+.grainly-icon-stage > svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.5;
+}
+
+.grainly-icon-stage p {
+  max-width: calc(100% - 24px);
+  margin: 0;
+  overflow: hidden;
+  color: var(--grainly-muted);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .grainly-nav-inner {
+    grid-template-columns: 1fr auto;
+    padding-inline: 20px;
+  }
+  .grainly-nav-links {
+    display: none;
+  }
+  .grainly-hero {
+    min-height: 660px;
+  }
+  .grainly-hero-center {
+    padding-bottom: 170px;
+  }
+  .grainly-headline {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+  .grainly-icon-shelf {
+    grid-template-columns: repeat(4, 1fr);
+    padding-inline: 16px;
+  }
+  .grainly-shelf-icon:nth-child(n + 9) {
+    display: none;
+  }
+  .grainly-library {
+    padding-inline: 20px;
+  }
+  .grainly-library-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .grainly-library-tools {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .grainly-library-package-manager {
+    align-self: flex-start;
+  }
+  .grainly-search {
+    width: 100%;
+  }
+  .grainly-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .grainly-icon-stage {
+    min-height: 105px;
+  }
+  .grainly-github-separator,
+  .grainly-github span:last-child {
+    display: none;
+  }
+  .grainly-github {
+    width: 34px;
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .grainly-docs {
+    padding-inline: 20px;
+  }
+  .grainly-docs-layout {
+    grid-template-columns: none;
+    gap: 0;
+  }
+  .grainly-docs-toc {
+    display: none;
+  }
+  .grainly-docs-header h1 {
+    font-size: clamp(2.5rem, 14vw, 4rem);
+  }
+}
+
+@media (max-width: 440px) {
+  .grainly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grainly-headline,
+  .grainly-description,
+  .grainly-actions,
+  .grainly-icon-card {
+    animation: none;
+  }
+  .grainly-icon-stage,
+  .grainly-copy-button,
+  .grainly-copy-icon svg,
+  .grainly-github {
+    transition: none;
+  }
+}

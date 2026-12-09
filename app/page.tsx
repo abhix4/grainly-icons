@@ -1,43 +1,110 @@
 'use client'
+import { useState } from "react";
+import { animate, motion, useReducedMotion } from "motion/react";
 import IconBox from "@/components/icon-box";
-import DemoLoader from "@/components/ui/demo-loader";
+import PackageManagerSelector from "@/components/package-manager-selector";
 import { ICON_LIST } from "@/icons";
 
 export default function Page() {
+  const [query, setQuery] = useState("");
+  const reducedMotion = useReducedMotion();
+  const filteredIcons = ICON_LIST.filter((icon) =>
+    icon.title.toLowerCase().includes(query.trim().toLowerCase())
+  );
+
+  const browseCollection = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const target = document.getElementById("icons");
+    if (!target) return;
+
+    const navOffset = 58;
+    const top = target.getBoundingClientRect().top + window.scrollY - navOffset;
+    if (reducedMotion) {
+      window.scrollTo({ top, behavior: "auto" });
+      return;
+    }
+
+    animate(window.scrollY, top, {
+      type: "spring",
+      stiffness: 860,
+      damping: 36,
+      mass: 0.42,
+      onUpdate: (value) => window.scrollTo(0, value),
+    });
+  };
+
   return (
-   <div className='bg-[#] min-h-screen'>
-      <div className="py-20 flex flex-col md:flex-row justify-between overflow-hidden">
-        <div  className="relative z-10">
-          <h2 className="text-5xl leading-14">
-          Icons that feel like <br /> pixels.
-          </h2>
-          <div className=" hidden md:block absolute top-25 -left-4 -z-10">
-            <DemoLoader/>
+   <main>
+      <section className="grainly-hero" aria-labelledby="hero-title">
+        <div className="grainly-hero-center">
+          <div className="grainly-release" id="about">
+            <span>Open source</span>
+            <span aria-hidden="true">·</span>
+            <span>Grained from Lucide</span>
           </div>
-          <div className="hidden md:block absolute top-15 -right-20 -z-10">
-            <DemoLoader/>
-          </div>
-          <div className="hidden md:block absolute top-10 -right-120 -z-10">
-            <DemoLoader/>
-          </div>
-          <div className=" hidden md:block absolute top-20 -right-78 -z-10">
-            <DemoLoader/>
+          <h1 id="hero-title" className="grainly-headline">
+            <span>Icons that feel like</span>
+            <span>
+              <em>pixels.</em>
+            </span>
+          </h1>
+          <p className="grainly-description">
+            A growing collection of handmade grainy icons for modern interfaces.
+          </p>
+          <div className="grainly-actions" id="install">
+            <motion.a
+              className="grainly-library-link"
+              href="#icons"
+              onClick={browseCollection}
+              whileHover={reducedMotion ? undefined : { y: -2, scale: 1.025 }}
+              whileTap={reducedMotion ? undefined : { scale: 0.91, y: 1 }}
+              transition={{ type: "spring", stiffness: 820, damping: 18, mass: 0.42 }}
+            >
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <rect x="2.75" y="2.75" width="4.5" height="4.5" rx="1" />
+                <rect x="10.75" y="2.75" width="4.5" height="4.5" rx="1" />
+                <rect x="2.75" y="10.75" width="4.5" height="4.5" rx="1" />
+                <rect x="10.75" y="10.75" width="4.5" height="4.5" rx="1" />
+              </svg>
+              Browse icons
+            </motion.a>
           </div>
         </div>
-        <div>
-          <p className="text-gray-400 mt-2 text-sm">Grained on top of <span className="border px-1 border-[#5FB0E8]">Lucide</span></p>
-          <p className="text-gray-400 text-end text-sm">Open Source</p>
-          <p className="text-gray-400 text-end text-sm">v 0.1.0</p>
+      </section>
+
+      <section className="grainly-library" id="icons">
+        <div className="grainly-library-head">
+          <div>
+            <p className="grainly-eyebrow">Icon library</p>
+            <h2>Browse the collection</h2>
+          </div>
+          <div className="grainly-library-tools">
+            <PackageManagerSelector className="grainly-library-package-manager" />
+            <label className="grainly-search">
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <circle cx="7.75" cy="7.75" r="4.25" />
+                <path d="m11 11 3.25 3.25" />
+              </svg>
+              <span className="sr-only">Search icons</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search icons"
+              />
+              <span className="grainly-count">{filteredIcons.length}</span>
+            </label>
+          </div>
         </div>
-      </div>
-      <p className="text-xs mt-12 text-end lowercase">{ICON_LIST.length} total </p>
-      <div className="grid grid-cols-2 sm:grid-cols-4 mt-4">
-       {
-        ICON_LIST.map((icon,index) => (
-          <IconBox icon={icon.icon} title={icon.title} key={index}/>
-        ))
-       }
-      </div>
-   </div>
+        <div className="grainly-grid">
+          {filteredIcons.map((icon) => (
+            <IconBox icon={icon.icon} title={icon.title} key={icon.title}/>
+          ))}
+        </div>
+        {filteredIcons.length === 0 && (
+          <p className="grainly-empty">No icons match &quot;{query}&quot;.</p>
+        )}
+      </section>
+   </main>
   );
 }
