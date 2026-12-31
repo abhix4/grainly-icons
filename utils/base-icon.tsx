@@ -1,6 +1,7 @@
-'use client';
-import { createContext, useContext, useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 export const PixelIconCardHoverContext = createContext(false);
 
@@ -10,110 +11,69 @@ interface PixelIconProps {
   grid?: number;
 }
 
-export interface Dot {
-  cx: number;
-  cy: number;
+// A zero-length line with a round cap draws a dot. Grouping dots in paths
+// keeps the DOM small even when hundreds of icons are visible.
+function sampleDots(image: HTMLImageElement, grid: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = grid;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return [];
+  ctx.drawImage(image, 0, 0, grid, grid);
+  const { data } = ctx.getImageData(0, 0, grid, grid);
+  const dots = [];
+  for (let i = 0; i < grid * grid; i++) {
+    if (data[i * 4 + 3] > 180) {
+      dots.push(`M${(i % grid) + 0.5} ${Math.floor(i / grid) + 0.5}h0`);
+    }
+  }
+  return dots;
 }
 
-export function PixelIcon({
-  svgString,
-  size = 50,
-  grid = 25,
-}: PixelIconProps) {
-  const [dots, setDots] = useState<Dot[]>([]);
+export function PixelIcon({ svgString, size = 50, grid = 25 }: PixelIconProps) {
+  const [dots, setDots] = useState<string[]>([]);
   const [hovered, setHovered] = useState(false);
-  const [litDots, setLitDots] = useState<Set<number>>(new Set());
+  const [frame, setFrame] = useState(0);
+  const reducedMotion = useReducedMotion();
   const cardHovered = useContext(PixelIconCardHoverContext);
-  const playing = hovered || cardHovered;
-
-  async function svgToDots(svgString: string, grid : number): Promise<Dot[]> {
-    return new Promise((resolve) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = grid;
-      canvas.height = grid;
-      const ctx = canvas.getContext('2d')!;
-
-      const img = new Image();
-      img.onload = () => {
-        ctx.drawImage(img, 0, 0, grid, grid);
-        const { data } = ctx.getImageData(0, 0, grid, grid);
-        const step = 40 / grid;
-        const dots: Dot[] = [];
-
-        for (let row = 0; row < grid; row++) {
-          for (let col = 0; col < grid; col++) {
-            const i = (row * grid + col) * 4;
-            if (data[i + 3] > 180) {
-              dots.push({
-                cx: (col + 0.5) * step,
-                cy: (row + 0.5) * step,
-              });
-            }
-          }
-        }
-        resolve(dots);
-      };
-
-      img.src = 'data:image/svg+xml;base64,' + btoa(svgString);
-    });
-  }
+  const playing = (hovered || cardHovered) && !reducedMotion;
 
   useEffect(() => {
-    svgToDots(svgString, grid).then(setDots);
+    const image = new Image();
+    image.onload = () => setDots(sampleDots(image, grid));
+    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+    return () => {
+      image.onload = null;
+    };
   }, [svgString, grid]);
 
   useEffect(() => {
-    if (!playing || dots.length === 0) return;
+    if (!playing) return;
+    const timer = setInterval(() => setFrame((n) => n + 1), 180);
+    return () => clearInterval(timer);
+  }, [playing]);
 
-    const interval = setInterval(() => {
-      const count = Math.min(30, dots.length);
-      const indices = Array.from({ length: dots.length }, (_, index) => index);
-      // Partially shuffle to select unique dots in a bounded number of steps.
-      for (let index = 0; index < count; index++) {
-        const selected = index + Math.floor(Math.random() * (indices.length - index));
-        [indices[index], indices[selected]] = [indices[selected], indices[index]];
-      }
-      setLitDots(new Set(indices.slice(0, count)));
-    }, 300);
-
-    return () => clearInterval(interval);
-  }, [playing, dots]);
-
-  const step = 40 / grid;
-  const r = step * 0.35;
+  let solid = "";
+  let glints = "";
+  for (let i = 0; i < dots.length; i++) {
+    if (playing && Math.sin(i * 127.1 + frame * 311.7) > 0.83) glints += dots[i];
+    else solid += dots[i];
+  }
 
   return (
-    <motion.svg
+    <svg
       width={size}
       height={size}
-      viewBox="0 0 50 50"
-      preserveAspectRatio="xMidYMid meet"
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => {
-        setHovered(false);
-        setLitDots(new Set());
-      }}
-      style={{ cursor: 'arrow' }}
+      viewBox={`0 0 ${grid} ${grid}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={0.91}
+      strokeLinecap="round"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      aria-hidden="true"
     >
-      {dots.map((dot, i) => (
-        <motion.circle
-          key={i}
-          cx={dot.cx}
-          cy={dot.cy}
-          r={r}
-          animate={{
-            fill: playing
-              ? litDots.has(i)
-                ? '#b7b7b7'
-                : '#000000'
-              : '#b7b7b7',
-          }}
-          transition={{
-            fill: { duration: 0.08, ease: 'easeInOut' },
-          }}
-          style={{ transformOrigin: `${dot.cx}px ${dot.cy}px` }}
-        />
-      ))}
-    </motion.svg>
+      <path d={solid} />
+      {glints && <path d={glints} opacity={0.32} />}
+    </svg>
   );
 }
