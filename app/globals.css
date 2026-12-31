@@ -355,21 +355,30 @@ button { cursor: pointer; }
 .icon-list { --columns:1; }
 .icon-card { position:relative; min-width:0; }
 .icon-stage {
+  --tile:var(--surface);
   display:flex;
   align-items:center;
   justify-content:center;
   width:100%;
-  background:var(--surface);
   border-radius:15px;
-  transition:background-color .15s, color .15s;
   scroll-margin-top:90px;
 }
-.grainly-grid .icon-stage { aspect-ratio:1; }
-.grainly-grid .icon-stage svg { stroke-width:1.02; }
-.icon-stage[aria-expanded=true], .icon-stage:focus-visible { background:var(--tint); color:var(--brand); }
-.icon-stage[aria-expanded=true] { box-shadow:inset 0 0 0 1.5px currentColor; }
+.icon-face { display:grid; place-items:center; flex-shrink:0; pointer-events:none; }
+/* Keep the clickable button still while the visible tile springs up. */
+.grainly-grid .icon-face, .icon-list .icon-stage {
+  background:var(--tile);
+  transition:background-color .15s, color .15s;
+}
+.grainly-grid .icon-stage { position:relative; aspect-ratio:1; }
+.grainly-grid .icon-face { position:absolute; inset:0; border-radius:inherit; }
+.grainly-grid .icon-face svg:not(.saved-mark) { stroke-width:1.02; }
+.icon-stage[aria-expanded=true], .icon-stage:focus-visible { --tile:var(--tint); color:var(--brand); }
+.grainly-grid .icon-stage[aria-expanded=true] .icon-face,
+.icon-list .icon-stage[aria-expanded=true] { box-shadow:inset 0 0 0 1.5px var(--brand); }
 @media (hover:hover) {
-  .icon-stage:hover { background:var(--tint); color:var(--brand); }
+  .icon-stage:hover { --tile:var(--tint); }
+  .icon-card:hover .icon-face { color:#000; }
+  .dark .icon-card:hover .icon-face { color:var(--ink); }
 }
 .saved-mark { position:absolute; top:7px; right:7px; pointer-events:none; color:var(--brand); }
 .icon-list .icon-stage { justify-content:start; gap:18px; height:64px; padding:0 108px 0 20px; }
@@ -643,7 +652,7 @@ button { cursor: pointer; }
 }
 @media (max-width:460px) {
   .grainly-grid { --columns:5; }
-  .grainly-grid .icon-stage svg { width:36px; height:36px; }
+  .grainly-grid .icon-face svg:not(.saved-mark) { width:36px; height:36px; }
   .customize { justify-content:center; }
   .swatches button { padding:8px 12px; }
   .nav-inner .grainly-github { padding:8px 12px; }
@@ -669,5 +678,6 @@ button { cursor: pointer; }
   .tools { position: relative; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .icon-face { transform:none !important; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

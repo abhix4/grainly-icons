@@ -1,6 +1,9 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
+import {
+  createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore,
+  type ComponentProps,
+} from "react";
 import { animate } from "motion/mini";
 
 export const PixelIconCardHoverContext = createContext(false);
@@ -9,84 +12,84 @@ export type IconProps = ComponentProps<"svg"> & {
   size?: number | string;
 };
 
-// Two bits of coverage per cell. A zero-length line with a round cap draws a dot.
-// At rest the entire icon uses at most three paths. Only the active icon needs
-// separate strips of dots for the wave.
-function dotPaths(dots: string, strips: number) {
-  const paths = Array.from({ length: strips }, () => ["", "", "", ""]);
+const motionQuery = "(prefers-reduced-motion: no-preference) and (any-hover: hover)";
+const motionEnabled = () => window.matchMedia(motionQuery).matches;
+const inactive = () => false;
+const skip = () => () => {};
+
+function subscribeToMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+
+// Only the hovered card or standalone icon needs to watch for preference changes.
+export function useIconMotion(hovered: boolean) {
+  return useSyncExternalStore(
+    hovered ? subscribeToMotion : skip,
+    hovered ? motionEnabled : inactive,
+    inactive,
+  );
+}
+
+// Each cell has two bits of coverage. Keep the three compact paths at rest.
+// Only the hovered icon needs individually addressable dots.
+function dotPaths(dots: string, separate: boolean) {
+  const paths = ["", "", "", ""];
   const bytes = atob(dots);
+  const marks = [];
   for (let i = 0; i < bytes.length; i++) {
     const packed = bytes.charCodeAt(i);
     for (let j = 0; j < 4; j++) {
       const level = (packed >> (2 * j)) & 3;
+      if (!level) continue;
       const cell = 4 * i + j;
-      const x = cell % 24;
-      if (level) paths[Math.floor((x * strips) / 24)][level] += `M${x} ${Math.floor(cell / 24)}h0`;
+      const d = `M${cell % 24} ${Math.floor(cell / 24)}h0`;
+      if (separate) marks.push(<path key={cell} d={d} opacity={level / 3} />);
+      else paths[level] += d;
     }
   }
-  return paths.filter((strip) => strip.some(Boolean));
+  return separate ? marks : paths.map((d, level) => d && <path key={level} d={d} opacity={level / 3} />);
 }
 
-function strokes(paths: string[] = []) {
-  return paths.map((d, level) => d && <path key={level} d={d} opacity={level / 3} />);
-}
-
-function DotWave({ dots }: { dots: string }) {
+function TwinklingDots({ dots }: { dots: string }) {
   const group = useRef<SVGGElement>(null);
-  const strips = useMemo(() => dotPaths(dots, 8), [dots]);
+  const marks = useMemo(() => dotPaths(dots, true), [dots]);
 
   useEffect(() => {
     if (!group.current) return;
-    const elements = Array.from(group.current.children);
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const elements = Array.from(group.current.querySelectorAll("path"));
+    const count = Math.min(30, elements.length);
+    const transition = { duration: 0.08, ease: "easeInOut" } as const;
+    let dimmed = new Set<SVGPathElement>();
 
-    // Start a new timeline on every entry, independent of the SVG's document time.
-    function play() {
-      if (preference.matches) return;
-      const wave = animate(
-        elements,
-        {
-          transform: [
-            "translateY(0px) scaleY(1)",
-            "translateY(-1.6px) scaleY(0.92)",
-            "translateY(0.55px) scaleY(0.97)",
-            "translateY(0px) scaleY(1)",
-            "translateY(0px) scaleY(1)",
-          ],
-          opacity: [1, 0.55, 1, 1, 1],
-        },
-        {
-          delay: (i) => i * 0.025,
-          duration: 1,
-          times: [0, 0.13, 0.33, 0.54, 1],
-          ease: "easeInOut",
-          repeat: Infinity,
-        },
-      );
-      return () => wave.cancel();
+    function twinkle() {
+      // Partial shuffle selects distinct dots, just as in the original renderer.
+      for (let i = 0; i < count; i++) {
+        const j = i + Math.floor(Math.random() * (elements.length - i));
+        [elements[i], elements[j]] = [elements[j], elements[i]];
+      }
+      const next = new Set(elements.slice(0, count));
+      const brighten = [...dimmed].filter((dot) => !next.has(dot));
+      const dim = [...next].filter((dot) => !dimmed.has(dot));
+      if (brighten.length) animate(brighten, { strokeOpacity: 1 }, transition);
+      // Black at 28% opacity on white gives the original #b7b7b7 gray.
+      if (dim.length) animate(dim, { strokeOpacity: 0.28 }, transition);
+      dimmed = next;
     }
 
-    let stop = play();
-    function update() {
-      stop?.();
-      stop = play();
-    }
-    preference.addEventListener("change", update);
+    twinkle();
+    const timer = window.setInterval(twinkle, 300);
     return () => {
-      preference.removeEventListener("change", update);
-      stop?.();
+      window.clearInterval(timer);
+      for (const dot of elements) {
+        dot.getAnimations().forEach((animation) => animation.cancel());
+        dot.style.removeProperty("stroke-opacity");
+      }
     };
-  }, [strips]);
+  }, [marks]);
 
-  return (
-    <g ref={group}>
-      {strips.map((paths, index) => (
-        <g key={index} style={{ transformOrigin: "center" }}>
-          {strokes(paths)}
-        </g>
-      ))}
-    </g>
-  );
+  return <g ref={group}>{marks}</g>;
 }
 
 export function PixelIcon({
@@ -97,9 +100,10 @@ export function PixelIcon({
   children,
   ...props
 }: IconProps & { dots: string }) {
-  const still = useMemo(() => strokes(dotPaths(dots, 1)[0]), [dots]);
+  const still = useMemo(() => dotPaths(dots, false), [dots]);
   const [hovered, setHovered] = useState(false);
   const fromCard = useContext(PixelIconCardHoverContext);
+  const playing = useIconMotion(hovered) || fromCard;
   const labelled = props["aria-label"] || props["aria-labelledby"];
   const pixels = Number(size);
   // Smaller dots need more ink. At display sizes, leave space between them.
@@ -129,7 +133,7 @@ export function PixelIcon({
       }}
     >
       {children}
-      {hovered || fromCard ? <DotWave dots={dots} /> : still}
+      {playing ? <TwinklingDots dots={dots} /> : still}
     </svg>
   );
 }
