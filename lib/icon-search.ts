@@ -263,15 +263,15 @@ export function getCategory(title: string): string {
   return index.get(title)?.category ?? "Interface";
 }
 
-export function matchesQuery(title: string, query: string): boolean {
+// Lower ranks appear first. Exact names take priority over synonyms.
+export function searchRank(title: string, query: string): number {
   const term = normalize(query);
-  if (!term) return title.includes(query.trim());
-
+  if (!term) return title.includes(query.trim()) ? 0 : Infinity;
   const item = index.get(title);
-  if ((item?.name ?? normalize(title)).includes(term)) return true;
-
-  // A single letter should not match every alias starting with that letter.
-  if (!item) return false;
-  if (term.length < 3) return item.aliases.includes(term);
-  return item.aliases.some((alias) => alias.startsWith(term));
+  const name = item?.name ?? normalize(title);
+  if (name === term) return 0;
+  if (name.startsWith(term)) return 1;
+  if (item?.aliases.includes(term)) return 2;
+  if (name.includes(term)) return 3;
+  return Infinity;
 }

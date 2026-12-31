@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       {
         url: "/og-image.png",
         width: 1440,
-        height: 813,
+        height: 904,
         alt: "Grainly icons",
       },
     ],

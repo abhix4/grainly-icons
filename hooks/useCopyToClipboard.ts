@@ -25,7 +25,7 @@ export const useCopyToClipboard = () => {
 
     if (!navigator.clipboard) {
       fail("Clipboard API not available");
-      return;
+      return false;
     }
 
     try {
@@ -34,8 +34,10 @@ export const useCopyToClipboard = () => {
       setError(null);
       // Reset success message after 2 seconds
       resetTimer.current = setTimeout(() => setCopiedText(null), 2000);
+      return true;
     } catch {
       fail("Failed to copy");
+      return false;
     }
   };
 

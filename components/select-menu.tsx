@@ -14,7 +14,7 @@ export default function SelectMenu({ label, value, options, onChange, icon: Icon
     <Select.Root value={value} onValueChange={onChange}>
       <Select.Trigger className="select-trigger" aria-label={label}>
         <Icon size={17} />
-        <Select.Value />
+        <Select.Value>{value}</Select.Value>
         <Select.Icon>
           <ChevronDown size={15} />
         </Select.Icon>

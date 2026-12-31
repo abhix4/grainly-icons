@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "tsx scripts/check-registry.ts",
     "icons:build": "tsx scripts/build-icons.ts",
-    "registry:build": "npx tsx scripts/build-registry.ts"
+    "registry:build": "tsx scripts/build-registry.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
