@@ -1,9 +1,10 @@
 "use client";
 
 import { memo, useState, type ElementType } from "react";
+import { motion } from "motion/react";
 import { Bookmark, Copy, Check } from "lucide-react";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-import { PixelIconCardHoverContext } from "@/utils/pixel-icon";
+import { PixelIconCardHoverContext, useIconMotion } from "@/utils/pixel-icon";
 import { usePackageManager } from "./package-manager-provider";
 import { getIconCommand } from "@/lib/package-manager";
 import { getCategory } from "@/lib/icon-search";
@@ -36,6 +37,8 @@ export default memo(function IconBox({
   const { copy, copiedText, error } = useCopyToClipboard();
   const { packageManager, namedRegistry } = usePackageManager();
   const [hovered, setHovered] = useState(false);
+  const playing = useIconMotion(hovered);
+  const rotation = [...title].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 2 ? 1.5 : -1.5;
   const command = getIconCommand(packageManager, title, namedRegistry);
 
   return (
@@ -53,9 +56,21 @@ export default memo(function IconBox({
         aria-controls={selected ? "icon-editor" : undefined}
         onClick={selected ? onClose : () => onPreview(title)}
       >
-        <PixelIconCardHoverContext.Provider value={hovered}>
-          <Icon size={list ? 32 : 40} />
-        </PixelIconCardHoverContext.Provider>
+        <motion.span
+          className="icon-face"
+          initial={false}
+          animate={
+            playing
+              ? { y: -6, scale: 1.025, rotate: rotation }
+              : { y: 0, scale: 1, rotate: 0 }
+          }
+          transition={{ type: "spring", stiffness: 720, damping: 18, mass: 0.38 }}
+        >
+          <PixelIconCardHoverContext.Provider value={playing}>
+            <Icon size={list ? 32 : 40} />
+          </PixelIconCardHoverContext.Provider>
+          {!list && saved && <Bookmark className="saved-mark" size={12} fill="currentColor" />}
+        </motion.span>
         {list && <span className="icon-title">{title}</span>}
         {list && <span className="icon-category">{getCategory(title)}</span>}
       </button>
@@ -86,7 +101,6 @@ export default memo(function IconBox({
           </button>
         </>
       )}
-      {!list && saved && <Bookmark className="saved-mark" size={12} fill="currentColor" />}
     </div>
   );
 });
