@@ -1,110 +1,205 @@
-'use client'
-import { useState } from "react";
-import { animate, motion, useReducedMotion } from "motion/react";
-import IconBox from "@/components/icon-box";
-import PackageManagerSelector from "@/components/package-manager-selector";
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowDownUp, Search, SearchX, LayoutGrid, List, Layers, X } from "lucide-react";
 import { ICON_LIST } from "@/icons";
+import { matchesQuery, getCategory, CATEGORIES } from "@/lib/icon-search";
+import IconBox from "@/components/icon-box";
+import GrainWave from "@/components/grain-wave";
+import SelectMenu from "@/components/select-menu";
+
+const FEATURED = [
+  "heart",
+  "star",
+  "zap",
+  "bell",
+  "search",
+  "house",
+  "user",
+  "settings",
+  "camera",
+  "music",
+  "cloud",
+  "mail",
+  "sun",
+  "moon",
+  "bookmark",
+  "folder",
+  "smile",
+  "globe",
+  "rocket",
+  "coffee",
+  "headphones",
+  "layers",
+  "calendar",
+  "image",
+  "send",
+  "lock",
+  "package",
+  "feather",
+  "compass",
+  "code",
+  "sparkles",
+  "shopping-cart",
+];
+const rank = new Map(FEATURED.map((name, i) => [name, i]));
+const icons = [...ICON_LIST].sort(
+  (a, b) =>
+    (rank.get(a.title) ?? FEATURED.length) - (rank.get(b.title) ?? FEATURED.length) ||
+    a.title.localeCompare(b.title),
+);
+
+const categories = ["All categories", ...CATEGORIES];
+const orders = ["Featured", "A to Z", "Z to A"];
 
 export default function Page() {
+  const library = useRef<HTMLElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const reducedMotion = useReducedMotion();
-  const filteredIcons = ICON_LIST.filter((icon) =>
-    icon.title.toLowerCase().includes(query.trim().toLowerCase())
-  );
+  const [category, setCategory] = useState(categories[0]);
+  const [order, setOrder] = useState(orders[0]);
+  const [list, setList] = useState(false);
 
-  const browseCollection = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    const target = document.getElementById("icons");
-    if (!target) return;
-
-    const navOffset = 58;
-    const top = target.getBoundingClientRect().top + window.scrollY - navOffset;
-    if (reducedMotion) {
-      window.scrollTo({ top, behavior: "auto" });
-      return;
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (
+        event.key === "/" &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        document.activeElement !== input.current &&
+        !document.querySelector('[role="dialog"],[role="listbox"]')
+      ) {
+        event.preventDefault();
+        input.current?.focus();
+      }
     }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
-    animate(window.scrollY, top, {
-      type: "spring",
-      stiffness: 860,
-      damping: 36,
-      mass: 0.42,
-      onUpdate: (value) => window.scrollTo(0, value),
-    });
-  };
+  // Keep the first result visible when filtering from the sticky toolbar.
+  useEffect(() => {
+    const section = library.current;
+    if (section && section.getBoundingClientRect().top < 0) {
+      section.scrollIntoView({ block: "start" });
+    }
+  }, [category, query, order, list]);
+
+  const filtered = icons.filter(
+    ({ title }) =>
+      (category === categories[0] || getCategory(title) === category) && matchesQuery(title, query),
+  );
+  if (order !== orders[0]) {
+    filtered.sort((a, b) => a.title.localeCompare(b.title));
+    if (order === orders[2]) filtered.reverse();
+  }
 
   return (
-   <main>
-      <section className="grainly-hero" aria-labelledby="hero-title">
-        <div className="grainly-hero-center">
-          <div className="grainly-release" id="about">
-            <span>Open source</span>
-            <span aria-hidden="true">·</span>
-            <span>Grained from Lucide</span>
-          </div>
-          <h1 id="hero-title" className="grainly-headline">
-            <span>Icons that feel like</span>
-            <span>
-              <em>pixels.</em>
-            </span>
+    <main className="wrap">
+      <section className="hero" aria-labelledby="title">
+        <div>
+          <h1 id="title">
+            Grainly <span>Icons</span>
           </h1>
-          <p className="grainly-description">
-            A growing collection of handmade grainy icons for modern interfaces.
+          <p>
+            <span className="intro">A collection of </span>
+            {icons.length} animated dot-matrix icons for React.
+            <br />
+            Built on Lucide, ready for shadcn.
           </p>
-          <div className="grainly-actions" id="install">
-            <motion.a
-              className="grainly-library-link"
-              href="#icons"
-              onClick={browseCollection}
-              whileHover={reducedMotion ? undefined : { y: -2, scale: 1.025 }}
-              whileTap={reducedMotion ? undefined : { scale: 0.91, y: 1 }}
-              transition={{ type: "spring", stiffness: 820, damping: 18, mass: 0.42 }}
-            >
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <rect x="2.75" y="2.75" width="4.5" height="4.5" rx="1" />
-                <rect x="10.75" y="2.75" width="4.5" height="4.5" rx="1" />
-                <rect x="2.75" y="10.75" width="4.5" height="4.5" rx="1" />
-                <rect x="10.75" y="10.75" width="4.5" height="4.5" rx="1" />
-              </svg>
-              Browse icons
-            </motion.a>
-          </div>
+          <Link className="primary" href="/docs">
+            Get started <ArrowRight size={16} />
+          </Link>
         </div>
+        <GrainWave />
       </section>
-
-      <section className="grainly-library" id="icons">
-        <div className="grainly-library-head">
-          <div>
-            <p className="grainly-eyebrow">Icon library</p>
-            <h2>Browse the collection</h2>
-          </div>
-          <div className="grainly-library-tools">
-            <PackageManagerSelector className="grainly-library-package-manager" />
-            <label className="grainly-search">
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <circle cx="7.75" cy="7.75" r="4.25" />
-                <path d="m11 11 3.25 3.25" />
-              </svg>
-              <span className="sr-only">Search icons</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search icons"
-              />
-              <span className="grainly-count">{filteredIcons.length}</span>
+      <section ref={library} id="icons" aria-label="Icon library">
+        <div className="tools">
+          <div className="search">
+            <label htmlFor="icon-search" aria-label="Focus search">
+              <Search size={20} />
             </label>
+            <input
+              id="icon-search"
+              ref={input}
+              type="search"
+              value={query}
+              aria-label="Search icons"
+              aria-keyshortcuts="/"
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") setQuery("");
+              }}
+              placeholder="Search icons..."
+            />
+            {query ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setQuery("");
+                  input.current?.focus();
+                }}
+              >
+                <X size={17} />
+              </button>
+            ) : (
+              <kbd>/</kbd>
+            )}
+          </div>
+          <SelectMenu
+            label="Category"
+            options={categories}
+            value={category}
+            onChange={setCategory}
+            icon={Layers}
+          />
+          <div className="view" role="group" aria-label="View">
+            <button aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
+              <LayoutGrid size={18} />
+            </button>
+            <button aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
+              <List size={19} />
+            </button>
           </div>
         </div>
-        <div className="grainly-grid">
-          {filteredIcons.map((icon) => (
-            <IconBox icon={icon.icon} title={icon.title} key={icon.title}/>
-          ))}
+        <div className="library-heading">
+          <h2 aria-live="polite">
+            {query ? "Search results" : category === categories[0] ? "All icons" : category}
+            <span>{filtered.length}</span>
+          </h2>
+          <SelectMenu
+            label="Sort icons"
+            options={orders}
+            value={order}
+            onChange={setOrder}
+            icon={ArrowDownUp}
+          />
         </div>
-        {filteredIcons.length === 0 && (
-          <p className="grainly-empty">No icons match &quot;{query}&quot;.</p>
+        {filtered.length ? (
+          <div className={list ? "icon-list" : "grainly-grid"}>
+            {filtered.map(({ icon, title }) => (
+              <IconBox key={title} icon={icon} title={title} list={list} />
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <SearchX size={32} />
+            <h3>No icons found</h3>
+            <button
+              onClick={() => {
+                setCategory(categories[0]);
+                setQuery("");
+                input.current?.focus();
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
         )}
       </section>
-   </main>
+    </main>
   );
 }

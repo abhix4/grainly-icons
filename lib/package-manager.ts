@@ -16,3 +16,7 @@ export function getPackageManagerRunner(packageManager: PackageManager) {
 export function getInstallCommand(packageManager: PackageManager, registryUrl: string) {
   return `${getPackageManagerRunner(packageManager)} shadcn@latest add "${registryUrl}"`;
 }
+
+export function getIconCommand(packageManager: PackageManager, title: string) {
+  return getInstallCommand(packageManager, `https://grainlyicons.abhii.space/r/${title}.json`);
+}

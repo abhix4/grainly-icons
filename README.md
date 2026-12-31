@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/grain.png" alt="Grainly icon" width="128" />
+  <img src="./public/grainly.svg" alt="Grainly icon" width="72" />
 </p>
 
 <h1 align="center">Grainly Icons</h1>
@@ -10,14 +10,17 @@ Grainly is a growing collection of pixel-inspired React icons based on [Lucide](
 - **Documentation:** [grainlyicons.abhii.space/docs](https://grainlyicons.abhii.space/docs)
 - **Icon source:** [Lucide](https://lucide.dev/icons/)
 
-The collection currently contains 124 icons. The website and registry are generated from the icon components in this repository.
+The collection currently contains 224 icons. The website and registry are generated from the icon components in this repository.
 
 ## Features
 
-- Search and browse the icon collection on the website.
-- Preview grainy pixel rendering and hover animations.
+- Press `/` to search by name or keyword, filter by category, and switch between grid and list views.
+- Preview icons in light or dark mode and open an icon to see React usage examples.
+- Hover over an icon to animate its dots. The renderer respects reduced motion preferences.
 - Copy a shadcn CLI install command for an individual icon.
 - Install icons as local React components from the public registry.
+
+![Grainly icon library](./public/og-image.png)
 
 ## Use an icon
 
@@ -46,7 +49,7 @@ export default function Example() {
 }
 ```
 
-The registry installs the selected icon and the shared pixel renderer. Icon components currently render at 50 pixels and do not accept SVG props such as `className`; to change an icon's size, edit its `size` value in the installed component.
+The registry installs the selected icon and the shared pixel renderer. Icon components currently render at 50 pixels and do not accept SVG props such as `className`; to change an icon's size, edit its `size` value in the installed component. They inherit the surrounding text color.
 
 ## Run Grainly locally
 
@@ -121,7 +124,7 @@ Bug reports, documentation improvements, UI refinements, and new icons are welco
 1. Choose an icon that is not already in the collection. Check the [Lucide icon catalog](https://lucide.dev/icons/) and search the website.
 2. Add `icons/<icon-name>.tsx` using kebab-case for the filename and a PascalCase default-exported React component. Use a valid SVG string and render it with `PixelIcon` from `@/utils/base-icon`.
 3. Add the component import and its matching kebab-case title to `icons/index.ts`. The title must match the component filename because it is used for search and registry URLs.
-4. Regenerate the registry:
+4. Add its category and search aliases to `lib/icon-search.ts`, then regenerate the registry:
 
    ```bash
    npm run registry:build
@@ -138,5 +141,7 @@ Bug reports, documentation improvements, UI refinements, and new icons are welco
 - Report the validation commands you ran; do not claim checks that were not run.
 
 ## License
+
+See [LICENSE-LUCIDE](./LICENSE-LUCIDE) for the Lucide and Feather icon licenses.
 
 This repository does not currently include a `LICENSE` file, so a license for the Grainly project has not been specified. Do not assume that project files are available for reuse under a license that has not been declared.
