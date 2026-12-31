@@ -136,6 +136,7 @@
   --line: #e9ebf0;
   --brand: #2356df;
   --tint: #edf3ff;
+  --content-width: 800px;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
   --font-serif: var(--font-geist-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), monospace;
@@ -160,7 +161,7 @@ body {
 }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-.wrap { width: min(92%, 960px); margin-inline: auto; }
+.wrap { width: min(92%, var(--content-width)); margin-inline: auto; }
 .nav-inner, .nav-inner a { display: flex; align-items: center; }
 .nav-inner { height: 76px; gap: 27px; }
 .nav-inner a { font-size: 14px; letter-spacing: -.015em; font-weight: 480; color: var(--secondary-text); padding-block: 8px; }
@@ -254,7 +255,7 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   margin-inline: auto;
-  width: min(100%,604px);
+  width: min(100%, 560px);
   gap: 12px;
   height: 58px;
   color: var(--secondary-text);
@@ -340,7 +341,7 @@ button { cursor: pointer; }
 .view [aria-pressed="true"] { color:var(--ink); background: var(--surface); }
 
 .grainly-grid, .icon-list { display:grid; --tile-height: 116px; }
-.grainly-grid { grid-template-columns: repeat(8,minmax(0,1fr)); }
+.grainly-grid { grid-template-columns: repeat(7,minmax(0,1fr)); }
 .icon-list { --tile-height: 72px; }
 .icon-card {
   position: relative;
@@ -609,7 +610,7 @@ button { cursor: pointer; }
 
 
 @media (min-width: 815px) and (min-height: 540px) {
-  .preview { width: min(860px, 100% - 48px); padding: 28px; }
+  .preview { width: min(var(--content-width), 100% - 48px); padding: 28px; }
   .preview-layout { display: grid; grid-template-columns: minmax(242px, 34%) minmax(0,1fr); gap: 30px; margin-top: 24px; }
   .preview-design { display: flex; flex-direction: column; }
   .preview-art { margin: 0; flex: 1; min-height: 213px; }
@@ -631,10 +632,9 @@ button { cursor: pointer; }
 /* Documentation */
 .docs {
   display: grid;
-  grid-template-columns: 190px minmax(0, 690px);
-  justify-content: center;
+  grid-template-columns: 150px minmax(0, 1fr);
   align-items: start;
-  gap: 60px;
+  gap: 28px;
   padding-block: 72px 100px;
 }
 .docs nav { position: sticky; top: 58px; display: grid; gap: 13px; padding-top: 14px; }
@@ -667,10 +667,6 @@ button { cursor: pointer; }
   .landscape { top: 49px; }
   .landscape svg { left:14%; top:15%; }
   .hero p { font-size:15px; }
-}
-@media (max-width: 950px) {
-  .grainly-grid { grid-template-columns: repeat(7,minmax(0,1fr)); }
-  .docs { grid-template-columns: 150px minmax(0,1fr); gap: 28px; }
 }
 @media (max-width: 790px) {
   .grainly-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
