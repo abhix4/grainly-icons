@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's star by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg>`;
+const dots = "AAAAAAAAAADAAwAAAADgCwAAAAD0HwAAAAC4LgAAAAA9fAAAAAAuuAAAQOkP8GsB+P8H0P8v/BYAAJQ/+AEAAEAv4AcAANALQB8AAPQBAH0AAH0AAHgAAC0AAHgAAC0AAHgAAC0AADyQBjwAADz5bzwAAL1//X4AAP0L4H8AALwAAD4AAAAAAAAAAAAAAAAA";
 
-export default function Star() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Star(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's triangle-alert by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAADgCwAAAAD4LwAAAAB9fQAAAAAuuAAAAEAP8AEAAMAH0AMAANCCwgcAAPDBQw8AALjAAy4AAD3AA3wAAC7AA7gAQA+AAvABwAcAANAD0AIAAMAH8AGAAkAPuACAAgAuPAAAAAA8fAAAAAA9+P////8v4P////8LAAAAAAAAAAAAAAAA";
 
-export default function TriangleAlert() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function TriangleAlert(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's pen-tool by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pen-tool" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"></path><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"></path><path d="m2.3 2.3 7.286 7.286"></path><circle cx="11" cy="11" r="2"></circle></svg>`;
+const dots = "AAAAAAAA9AYAAAAA/P8GAAAA/Pv/BgAA+Ev5vwEAtC5A+QcA8LgAQAsA8OECAA8A4IH/Ag8A0AL/Cx4AwANfDy4AwAdfD30AgAf+C/0CQAv4Ar4LAA8AgAseAB4A4AIeAP1ruYALAOT/L+ACAADkD7gAAABACy4AAAAArgsAAAAA+AIAAAAAUAAAAAAAAAAA";
 
-export default function PenTool() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function PenTool(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

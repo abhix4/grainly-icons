@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's pencil by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>`;
+const dots = "AAAAAAAAAAAAAPgGAAAAAP4fAAAAgA8uAAAA4AM8AAAA+AI8AAAAvgsvAACAD+4LAADgA/gCAAD4ALwAAAA+AC8AAIAPwAsAAOAD8AIAAPgAvAAAAD4ALwAAgA/ACwAA4APwAgAA8AG8AAAA8AAvAAAAtNALAAAAuP4CAAAA/L8AAAAAuAEAAAAAAAAAAAAA";
 
-export default function Pencil() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Pencil(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

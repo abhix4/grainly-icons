@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's rocket by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></svg>`;
+const dots = "AAAAAAAAAAAAAKQvAAAAQP8/AAAA5G89AAAA/QEtAABALwAtAFDVCwAfAPj/AkAPAL7+AMAHQA98AOADgActAPgBwP8fAH4AgP8v0B8AAAC4+QcAAADg/wcAAL7AhwcAgP/CgwcA0NPDwwcA4MHD9wIA8PTCvwAA9L+AGwAA9BsAAAAAUAAAAAAAAAAAAAAA";
 
-export default function Rocket() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Rocket(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's cpu by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>`;
+const dots = "AAAAAAAAAKCAAgoAAPDAAw8AAP7//78AgP////8CwAcAANAD+AMAAMAv+EP//8EvwMP//8MDwMMDwMMDwMMDwMMD+MMDwMMv+MMDwMMvwMMDwMMDwMMDwMMDwMP//8MD+EP//8Ev+AMAAMAvwAcAANADgP////8CAP7//78AAPDAAw8AAKCAAgoAAAAAAAAA";
 
-export default function Cpu() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Cpu(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

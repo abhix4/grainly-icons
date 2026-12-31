@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's shuffle by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shuffle" aria-hidden="true"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg>`;
+const dots = "AAAAAAAAAAAAACgAAAAAALgAAAAAAOACAAAAAIAL+BsA5P8v+L8A/v8vAPRBH4ALANDBB+ACAADgArgAAAD0ACgAAAC8AAAAAAA+AAAAAAAfACgAAIALAbgAANCDB+ACAPRBH4AL+L8A/v8v+BsA5P8vAAAAAIALAAAAAOACAAAAALgAAAAAACgAAAAAAAAA";
 
-export default function Shuffle() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Shuffle(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's layout-dashboard by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>`;
+const dots = "AAAAAAAAAAAAAAAA0P8f9P8H8P8//P8P8AA8PAAP8AA8PAAP8AA8PAAP8AA8/P8P8AA89P8H8AA8AAAA8AA8AAAA8P8/9P8H0P8f/P8PAAAAPAAPAAAAPAAP0P8fPAAP8P8/PAAP8AA8PAAP8AA8PAAP8AA8PAAP8P8//P8P0P8f9P8HAAAAAAAAAAAAAAAA";
 
-export default function LayoutDashboard() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function LayoutDashboard(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

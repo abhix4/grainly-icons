@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's log-out by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAgP8LAAAA4P8LAAAA8AEAAAAA8AAAAAAA8AAAgAIA8AAAgAsA8AAAAC4A8AAAALgA8AAAAOAC8AD+//8L8AD+//8L8AAAAOAC8AAAALgA8AAAAC4A8AAAgAsA8AAAgAIA8AAAAAAA8AEAAAAA4P8LAAAAgP8LAAAAAAAAAAAAAAAAAAAA";
 
-export default function LogOut() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function LogOut(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

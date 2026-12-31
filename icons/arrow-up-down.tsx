@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's arrow-up-down by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-down" aria-hidden="true"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAKAAAAoAAPgCAA8AAP4LAA8AgPsuAA8A4PK4AA8AoPCgAA8AAPAAAA8AAPAAAA8AAPAAAA8AAPAAAA8AAPAAAA8AAPAAAA8AAPAACg8KAPAALo8LAPAAuO8CAPAA4L8AAPAAgC8AAKAAAAoAAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function ArrowUpDown() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function ArrowUpDown(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

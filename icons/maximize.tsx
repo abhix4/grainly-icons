@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's maximize by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAgP8CgP8C4P8CgP8L8AEAAEAP8AAAAAAP8AAAAAAP8AAAAAAPoAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAK8AAAAAAP8AAAAAAP8AAAAAAP8AEAAEAP4P8CgP8LgP8CgP8CAAAAAAAAAAAAAAAA";
 
-export default function Maximize() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Maximize(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

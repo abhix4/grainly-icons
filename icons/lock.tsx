@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's lock by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-lock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>`;
+const dots = "AAAAAAAAAADkGwAAAAD+vwAAAIAf9AIAANADwAcAAOABQAsAAPAAAA8AAPAAAA8AAPAAAA8AAPAAAA8AgP////8C4P////8L8AEAAEAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AEAAEAP4P////8LgP////8CAAAAAAAA";
 
-export default function Lock() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Lock(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

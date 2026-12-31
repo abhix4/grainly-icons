@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's message-square by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAA4P////8L+P////8vfAAAAAA9PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA9PPj///8vPP7///8LvAsAAAAA/AIAAAAAtAAAAAAAAAAAAAAA";
 
-export default function MessageSquare() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function MessageSquare(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

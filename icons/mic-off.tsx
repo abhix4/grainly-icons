@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's mic-off by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic-off" aria-hidden="true"><path d="M12 19v3"></path><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"></path><path d="M16.95 16.95A7 7 0 0 1 5 12v-2"></path><path d="M18.89 13.23A7 7 0 0 0 19 12v-2"></path><path d="m2 2 20 20"></path><path d="M9 9v3a3 3 0 0 0 5.12 2.12"></path></svg>`;
+const dots = "AAAAAAAAKADgCwAAuAD8PwAA4AIuuAAAgAsJ8AAAAC4A8AAAALgA8AAAAOAC8AAAAIAP8AAAAAov8KAAAA+/UPAAAA/vAvAAAA+fC/AAAB9uP7AAAC78vwAAAH3g6wIAAPgBwA8AAOAb5C8AAID//7oAAAD5b+ACAADAA4ALAADAAwAuAACAAgAoAAAAAAAA";
 
-export default function MicOff() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function MicOff(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

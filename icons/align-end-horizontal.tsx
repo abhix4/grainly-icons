@@ -1,15 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's align-end-horizontal by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-align-end-horizontal-icon lucide-align-end-horizontal"><rect width="6" height="16" x="4" y="2" rx="2"/><rect width="6" height="9" x="14" y="9" rx="2"/><path d="M22 22H2"/></svg>`;
+const dots = "AAAAAAAAAP4LAAAAgP8vAAAAwAc9AAAAwAM8AAAAwAM8AAAAwAM8AAAAwAM8AAAAwAM84L8AwAM8+P8CwAM8fNADwAM8PMADwAM8PMADwAM8PMADwAM8PMADwAM8PMADwAc9fNADgP8v+P8CAP4L4L8AAAAAAAAAAAAAAAAA+P////8v+P////8vAAAAAAAA";
 
-
-export default function AlignEndHorizontal() {
-  return (
-   
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  
-  );
+export default function AlignEndHorizontal(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's circle-check by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>`;
+const dots = "AAAAAAAAAAD5bwAAAOD//wsAAPgGkC8AAH8AAP0AgAsAAOAC4AMAAMAL8AEAAEAPtAAAAAAeeAAAoAAtPAAAuAA8PAAKLgA8PACuCwA8PAD4AgA8eACgAAAttAAAAAAe8AEAAEAP4AMAAMALgAsAAOACAH8AAP0AAPgGkC8AAOD//wsAAAD5bwAAAAAAAAAA";
 
-export default function CircleCheck() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function CircleCheck(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

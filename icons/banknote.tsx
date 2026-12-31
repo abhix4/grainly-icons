@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's banknote by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-banknote" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////8L+P////8vfAAAAAA9PAAAAAA8PADgCwA8PAD4LwA8PCh8PSg8PCh8PSg8PAD4LwA8PADgCwA8PAAAAAA8fAAAAAA9+P////8v4P////8LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function Banknote() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Banknote(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

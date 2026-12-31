@@ -1,15 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's album by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-album-icon lucide-album"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><polyline points="11 3 11 11 14 8 17 11 17 3"/></svg>`;
+const dots = "AAAAAAAAAAAAAAAAgP////8C4P////8L8AHwAE8P8ADwAA8P8ADwAA8P8ADwKA8P8ADwvg8P8ADw6w8P8ADwgg8P8ACgAAoP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AEAAEAP4P////8LgP////8CAAAAAAAAAAAAAAAA";
 
-
-export default function Album() {
-  return (
-   
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  
-  );
+export default function Album(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

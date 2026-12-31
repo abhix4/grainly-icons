@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's command by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-command" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAL4AAL4AwP8DwP8D4IIL4IIL8AAP8AAP8AAP8AAP4AIP8IALwP////8DAP7//78AAAAP8AAAAAAP8AAAAAAP8AAAAAAP8AAAAP7//78AwP////8D4AIP8IAL8AAP8AAP8AAP8AAP4IIL4IILwP8DwP8DAL4AAL4AAAAAAAAAAAAAAAAA";
 
-export default function Command() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Command(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

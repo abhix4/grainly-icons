@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's barcode by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-barcode" aria-hidden="true"><path d="M3 5v14"></path><path d="M8 5v14"></path><path d="M12 5v14"></path><path d="M17 5v14"></path><path d="M21 5v14"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoICCAgoK8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8P8MDDAw8PoICCAgoKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function Barcode() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Barcode(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

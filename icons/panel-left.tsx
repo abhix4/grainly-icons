@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's panel-left by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg>`;
+const dots = "AAAAAAAAAAAAAAAAgP////8C4P////8L8AEPAEAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AAPAAAP8AEPAEAP4P////8LgP////8CAAAAAAAAAAAAAAAA";
 
-export default function PanelLeft() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function PanelLeft(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's radio by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio" aria-hidden="true"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path><path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path><path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path><path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path><circle cx="12" cy="12" r="2"></circle></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAOAAgAsAAOAC4AMAAMAL8NECgEcPtPABQA8eeLjgCy4tPHj4Ly08PDx8PTw8PDx8PTw8PHj4Ly08eLjgCy4ttPABQA8e8NECgEcP4AMAAMALgAsAAOACAAsAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function Radio() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Radio(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

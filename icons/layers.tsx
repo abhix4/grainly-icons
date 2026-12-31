@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's layers by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>`;
+const dots = "AAAAAAAAAADgCwAAAED+vwEAAOQv+BsAQP8BQP8B9B8AAPQfvAEAAEA+vAEAAEA+9B8AAPQfQP8CQP8BAOQv+BsAKED+vwEovAHgG0A+9B8AAPQfQP8BQP8BAOQv+BsAKED+vwEovAHgC0A+9B8AAPQfQP8BQP8BAOQv+BsAAED+vwEAAADgCwAAAAAAAAAA";
 
-export default function Layers() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Layers(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

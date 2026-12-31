@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's bug by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>`;
+const dots = "AAAAAAAAAIACgAIAAIDr6wIAAAD+vwAAoAAuuAAK8AAP8AAP4EH//0EL0Of//9sHgP8BQP8CAH0AAH0AADyAAjwAADzAAzwA+D/AA/wv+D/AA/wvADzAAzwAAHjAAy0AAL3AA34AgP/BQ/8C0Nfb59cH4EH//0EL8ADoKwAPoAAAAAAKAAAAAAAAAAAAAAAA";
 
-export default function Bug() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Bug(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

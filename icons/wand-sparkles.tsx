@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's wand-sparkles by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wand-sparkles" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"></path><path d="M11 3H9"></path></svg>`;
+const dots = "AAAAAAAAAAAoAOACAAC+APgLAAC+AG4uAAAogAs9AAoA4AIuAA8AuIAL4L8AvuAC4L+A67oAAA/ggi8AAAq4gA8AAAAu4AIAAIALuAAAAOACLqAAALiAC/AAAC7gAv4LgAu4AP4L4AIuAPAAuIALAKAAfOACAAAAuLkAAAAA4C8AAAAAgAsAAAAAAAAAAAAA";
 
-export default function WandSparkles() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function WandSparkles(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

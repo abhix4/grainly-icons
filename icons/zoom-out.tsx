@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's zoom-out by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-out" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAED+GwAAAOD/vwAAAP0F9QcAAC8AgA8AgAsAAC4A0AMAAHwA4AEAALQA8AEAAPQA8ID/L/AA8ID/L/AA8AEAAPQA4AEAALQA0AMAAHwAgAsAAC4AAC8AgB8AAP0F9S8AAOD/v7kAAED+G+ACAAAAAIALAAAAAAAKAAAAAAAAAAAAAAAA";
 
-export default function ZoomOut() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function ZoomOut(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

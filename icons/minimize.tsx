@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's minimize by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minimize" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAIACgAIAAMADwAMAAMADwAMAAMADwAMAANADwAcA4P8CgP8L4L8AAP4LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4L8AAP4L4P8CgP8LANADwAcAAMADwAMAAMADwAMAAMADwAMAAIACgAIAAAAAAAAAAAAAAAAA";
 
-export default function Minimize() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Minimize(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

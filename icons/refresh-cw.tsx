@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's refresh-cw by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAD5bwAKAND//wcPAPgGkC8PAH4AAL0PQB8AAOAPwAcAgP8P0AIAgP8L4AEAAAAA8AAAAAAA8AAAAAAKoAAAAAAPAAAAAAAPAAAAAEAL4P8CAIAH8P8CANAD8AsAAPQB8H4AAL0A8PgGkC8A8ND//wcAoAD5bwAAAAAAAAAAAAAAAAAA";
 
-export default function RefreshCw() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function RefreshCw(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,15 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's accessibility by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-accessibility-icon lucide-accessibility"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAA0AcAAAAA8A8AAIAH8A8AAOBv0AcAALj9AgAAAC7gHwAAAApAHwAAAACACwAAAJDvAwAAAPD/V7oAAFDQ//8AQAEAv7UAgAcALbQAwAMAPLgAwAMAPHgAgAcALXgAQA8AFDwAAH5QACgAAPj/AAAAAJBvAAAAAAAAAAAAAAAAAAAA";
 
-
-export default function Accessibility() {
-  return (
-   
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  
-  );
+export default function Accessibility(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

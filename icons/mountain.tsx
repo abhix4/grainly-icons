@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's mountain by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mountain" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAIACAAAAANAHAAAAAOAPAAAAAPAfAAoAAPQ9gB8AALh84C8AAHz0uD0AAD3wL3wAAC7QC7gAAB+AAvQAQA8AAPABgAsAAOACwAcAANAD0AMAAMAH4AIAAIAL8AEAAEAP9AAAAAAfuAAAAAAu/P////8/+P////8vAAAAAAAAAAAAAAAA";
 
-export default function Mountain() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Mountain(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

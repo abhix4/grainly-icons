@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's flame by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAACAAgAAAADwBwAAAAD4CwAAAAB9DwAAAAAtLgAAAAAtfAAAAAA99AEAAAB80AcAAAC0QB8AACjwAD0AAD3wALgAAP6+ALQAAO8vAPAAAE8FAPAAAB8AAPQAAC4AALgAAH0AAH0AAPgBQC8AAOAb5AsAAID//wIAAAD5bwAAAAAAAAAA";
 
-export default function Flame() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Flame(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

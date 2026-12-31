@@ -87,9 +87,9 @@ function generateRegistryItem(filename: string): RegistryItem {
         type: "registry:ui",
       },
       {
-        path: "utils/base-icon.tsx",
-        target: "utils/base-icon.tsx",
-        content: fs.readFileSync(path.join(ICONS_DIR, "..", "utils", "base-icon.tsx"), "utf8"),
+        path: "utils/pixel-icon.tsx",
+        target: "utils/pixel-icon.tsx",
+        content: fs.readFileSync(path.join(ICONS_DIR, "..", "utils", "pixel-icon.tsx"), "utf8"),
         type: "registry:ui",
       },
     ],

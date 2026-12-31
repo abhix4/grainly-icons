@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's folder-open by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-open" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAA4P8LAAAA+P8vAAAAfAB9AAAAPAD4/78APADg//8CPAAAANADPAAAAMADPED///8LPND///8vPOABAAA9PPQAAAA8PHwAAAAtPCgAAAAePAAAAAAfPAAAAAAPPAAAAEALfAAAAIAH+P////8D4P///78BAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function FolderOpen() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function FolderOpen(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

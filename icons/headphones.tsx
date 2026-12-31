@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's headphones by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headphones" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAD5bwAAAND//wcAAPgGkC8AAH4AAL0AQB8AAPQBwAcAANAD0AIAAIAH4AEAAEAL8AAAAAAP8AAAAAAP8AAAAAAP8L8AAP4P8P8CgP8P8NADwAcP8MADwAMP8MADwAMP8MADwAMP8NEDwEcP4P8CgP8LgL8AAP4CAAAAAAAAAAAAAAAA";
 
-export default function Headphones() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Headphones(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

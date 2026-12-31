@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's credit-card by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-credit-card" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////8L+P////8vfAAAAAA9PAAAAAA8PAAAAAA8/P////8//P////8/PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8fAAAAAA9+P////8v4P////8LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function CreditCard() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function CreditCard(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

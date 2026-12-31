@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's phone by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>`;
+const dots = "AAAAAAAA4P8CAAAA+P8LAAAAfEAPAAAAPAAPAAAAPAAPAAAAeAAPAAAAeEAPAAAAtNALAAAA9OACAAAA8NECAAAA0MIHAAAAwEcfAAAAQA9+AAAAAC74gf8LAHzg6/8vAPRB/wE9ANALZAA8AEB/AAA8AAD4BgA8AADQvwU9AAAA/f8vAAAAUPoLAAAAAAAA";
 
-export default function Phone() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Phone(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

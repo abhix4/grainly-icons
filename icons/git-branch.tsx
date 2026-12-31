@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's git-branch by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg>`;
+const dots = "AAAAAAAAAAAAAAAAACgAAL4AADwAwP8DADwA4IILADxA/gAPADz0/wAPADy+4YILALwfwP8DAPwHAL4AAPwBAAAAALwAAAAAAHwAAAAAADwAAAAAAL4AAAAAwP8DAAAA4IILAAAA8AAPAAAA8AAPAAAA4IILAAAAwP8DAAAAAL4AAAAAAAAAAAAAAAAAAAAA";
 
-export default function GitBranch() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function GitBranch(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

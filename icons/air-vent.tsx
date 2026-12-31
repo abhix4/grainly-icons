@@ -1,15 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's air-vent by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-air-vent-icon lucide-air-vent"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M6.6 15.572A2 2 0 1 0 10 17v-5"/></svg>`;
+const dots = "AAAAAAAAAAAAAAAA4P////8L+P////8vfAAAAAA9PAAAAAA8PAAAAAA8PPj//y88PPj//y88PAAAAAA8fAAAAAA9+C8oKPgv4C88PPgLAAA8PAAAABA8PAAAALg8PAAAAHw8PBQAAHw9PHwAAPgvPPQAAOALPPAAAAAAfPQAAAAA9H8AAAAA0B8AAAAAAAAA";
 
-
-export default function AirVent() {
-  return (
-   
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  
-  );
+export default function AirVent(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

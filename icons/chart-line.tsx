@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's chart-line by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAoAAAAAAA8AAAAAAA8AAAAAAA8AAAAAAA8AAAAAAA8AAAAAAA8AAAAKAA8AAoALgA8AC+AC4A8IDrggsA8OCC6wIA8KAAvgAA8AAAKAAA8AAAAAAA8AAAAAAA8AAAAAAA8AAAAAAA8AEAAAAA4P////8LgP////8LAAAAAAAAAAAAAAAA";
 
-export default function ChartLine() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function ChartLine(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

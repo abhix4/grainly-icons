@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's skip-back by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-back" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"></path><path d="M3 20V4"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAoAAAAPgC8AAAQP8L8AAA5EsP8AAA/gEP8ADQLwAP8AD5AgAP8IB/AAAP8OALAAAP8PABAAAP8PABAAAP8OALAAAP8IB/AAAP8AD5AgAP8ADQLwAP8AAA/gEP8AAA5EsP8AAAQP8LoAAAAPgCAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function SkipBack() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function SkipBack(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

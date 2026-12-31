@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's thumbs-up by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path><path d="M7 10v12"></path></svg>`;
+const dots = "AAAAAAAAAACACwAAAADQfwAAAADwuQAAAAD08AAAAAB88AAAAAA99AAAAAAftAAAAEAPeAAA4P8H/P8H+P8B+P8ffPAAAAAtPPAAAAAtPPAAAAAuPPAAAAAfPPAAAAAPPPAAAEALPPAAAIAHPPAAAMADPPAAANACfPAAAOAB+P////8A4P///28AAAAAAAAA";
 
-export default function ThumbsUp() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function ThumbsUp(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's inbox by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAPT//x8AAP3//38AAB8AAPQAQA8AAPABwAcAANAD0AMAAMAH8AEAAEAP9AAAAAAf/P8CgP8//P8L4P8/PEAf9AE8PAD+vwA8PAD4LwA8PAAAAAA8PAAAAAA8fAAAAAA9+P////8v4P////8LAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function Inbox() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Inbox(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }
