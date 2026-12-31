@@ -15,7 +15,7 @@ The collection currently contains 224 icons. The website and registry are genera
 ## Features
 
 - Press `/` to search by name or keyword, filter by category, and switch between grid and list views.
-- Press Enter for the first search result. Use the arrow keys in the preview to browse matching icons.
+- Press Enter for the first search result. Use the arrow keys to browse the grid or step between previews.
 - Preview sizes and colors in light or dark mode, then copy the matching React example.
 - Bookmark icons on this device. The library also remembers the layout and preferred install command.
 - Hover over an icon to animate its dots. The renderer respects reduced motion preferences.
@@ -57,7 +57,7 @@ For repeat installs, merge the `@grainly` entry into the existing `registries` o
 npx shadcn@latest add "@grainly/activity"
 ```
 
-Once the registry is configured, enable **Use @grainly in the library** in the icon preview or on the docs page. All copy buttons in the library will use short commands.
+Once the registry is configured, enable **Use @grainly after setup** in the icon preview or on the docs page. All copy buttons in the library will use short commands.
 
 ### React usage
 
@@ -107,6 +107,7 @@ NEXT_PUBLIC_GRAINLY_REGISTRY_URL=https://raw.githubusercontent.com/abhix4/grainl
 | `npm run lint` | Run ESLint. |
 | `npm run build` | Create a production build. |
 | `npm run start` | Serve the production build after running `npm run build`. |
+| `npm run landscape:build` | Recreate the responsive day and night artwork in `public/`. |
 | `npm run icons:build` | Generate the dot masks from the installed Lucide outlines. |
 | `npm run test` | Check the icon list, shadcn entries, command formats and search behavior. |
 | `npm run registry:build` | Regenerate `registry.json` and the per-icon files in `public/r/`. |

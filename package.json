@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx scripts/check-registry.ts",
+    "landscape:build": "tsx scripts/build-landscape.ts",
     "icons:build": "tsx scripts/build-icons.ts",
     "registry:build": "tsx scripts/build-registry.ts"
   },

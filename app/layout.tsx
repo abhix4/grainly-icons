@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistPixelCircle } from "geist/font/pixel/circle";
+import { GeistSerif } from "geist/font/serif";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Navbar from "@/components/navbar";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       {
         url: "/og-image.png",
         width: 1440,
-        height: 904,
+        height: 918,
         alt: "Grainly icons",
       },
     ],
@@ -48,7 +48,7 @@ export default function RootLayout({
         "antialiased",
         GeistSans.variable,
         GeistMono.variable,
-        GeistPixelCircle.variable,
+        GeistSerif.variable,
       )}
     >
       <body className="min-h-full">

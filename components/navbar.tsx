@@ -1,10 +1,17 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Sun, Moon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Github from "./github";
+
+function subscribeTheme(update: () => void) {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
 function toggleTheme() {
   const dark = document.documentElement.classList.toggle("dark");
@@ -16,6 +23,11 @@ function toggleTheme() {
 }
 
 export default function Navbar() {
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.classList.contains("dark"),
+    () => false,
+  );
   const docs = usePathname().startsWith("/docs");
 
   return (
@@ -35,7 +47,8 @@ export default function Navbar() {
         <button
           className="theme"
           aria-label="Toggle dark mode"
-          title="Toggle dark mode"
+          aria-pressed={dark}
+          title={dark ? "Switch to light mode" : "Switch to dark mode"}
           onClick={toggleTheme}
         >
           <Moon size={18} />

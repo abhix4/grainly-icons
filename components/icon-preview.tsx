@@ -34,7 +34,7 @@ export default function IconPreview({
   onClose,
 }: IconPreviewProps) {
   const [size, setSize] = useState(96);
-  const [color, setColor] = useState(colors.Orange);
+  const [color, setColor] = useState(colors.Blue);
   const name = title
     .split("-")
     .map((word) => word[0].toUpperCase() + word.slice(1))
@@ -81,54 +81,64 @@ export default function IconPreview({
             <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
           </button>
         </div>
-        <div className="preview-art">
-          <Icon key={title} size={size} color={color} />
-          {onMove && (
-            <>
-              <button
-                aria-label="Previous icon"
-                aria-keyshortcuts="ArrowLeft"
-                onClick={() => onMove(-1)}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button aria-label="Next icon" aria-keyshortcuts="ArrowRight" onClick={() => onMove(1)}>
-                <ChevronRight size={18} />
-              </button>
-            </>
-          )}
-        </div>
-        <div className="customize">
-          <div role="group" className="sizes" aria-label="Icon size">
-            {sizes.map((pixels) => (
-              <button
-                key={pixels}
-                aria-pressed={pixels === size}
-                onClick={() => setSize(pixels)}
-                aria-label={`${pixels} pixels`}
-              >
-                {pixels}
-              </button>
-            ))}
-            <span>px</span>
+        <div className="preview-layout">
+          <div className="preview-design">
+            <div className="preview-art">
+              <Icon key={title} size={size} color={color} />
+              {onMove && (
+                <>
+                  <button
+                    aria-label="Previous icon"
+                    aria-keyshortcuts="ArrowLeft"
+                    onClick={() => onMove(-1)}
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    aria-label="Next icon"
+                    aria-keyshortcuts="ArrowRight"
+                    onClick={() => onMove(1)}
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </>
+              )}
+            </div>
+            <div className="customize">
+              <div role="group" className="sizes" aria-label="Icon size">
+                {sizes.map((pixels) => (
+                  <button
+                    key={pixels}
+                    aria-pressed={pixels === size}
+                    onClick={() => setSize(pixels)}
+                    aria-label={`${pixels} pixels`}
+                  >
+                    {pixels}
+                  </button>
+                ))}
+                <span>px</span>
+              </div>
+              <div role="group" className="swatches" aria-label="Icon color">
+                {Object.entries(colors).map(([label, value]) => (
+                  <button
+                    key={label}
+                    title={label}
+                    aria-label={label}
+                    aria-pressed={value === color}
+                    onClick={() => setColor(value)}
+                  >
+                    <span style={{ backgroundColor: value }} />
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-          <div role="group" className="swatches" aria-label="Icon color">
-            {Object.entries(colors).map(([label, value]) => (
-              <button
-                key={label}
-                title={label}
-                aria-label={label}
-                aria-pressed={value === color}
-                onClick={() => setColor(value)}
-              >
-                <span style={{ backgroundColor: value }} />
-              </button>
-            ))}
+          <div className="preview-code">
+            <Installation title={title} mode="preview" />
+            <h3>Usage</h3>
+            <CodeBlock code={usage} label="usage example" />
           </div>
         </div>
-        <Installation title={title} mode="preview" />
-        <h3>Usage</h3>
-        <CodeBlock code={usage} label="usage example" />
       </Dialog.Content>
     </Dialog.Portal>
   );

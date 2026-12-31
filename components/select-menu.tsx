@@ -12,7 +12,12 @@ type SelectMenuProps = {
 export default function SelectMenu({ label, value, options, onChange, icon: Icon }: SelectMenuProps) {
   return (
     <Select.Root value={value} onValueChange={onChange}>
-      <Select.Trigger className="select-trigger" aria-label={label}>
+      <Select.Trigger
+        className="select-trigger"
+        aria-label={label}
+        data-filtered={value !== options[0]}
+        title={label + " · " + value}
+      >
         <Icon size={17} />
         <Select.Value>{value}</Select.Value>
         <Select.Icon>

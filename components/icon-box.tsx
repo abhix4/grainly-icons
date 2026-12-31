@@ -13,6 +13,8 @@ interface IconBoxProps {
   title: string;
   list: boolean;
   saved: boolean;
+  active: boolean;
+  onNavigate: (title: string) => void;
   onSave: (name: string) => void;
   onPreview: (name: string) => void;
 }
@@ -21,6 +23,8 @@ export default memo(function IconBox({
   icon: Icon,
   title,
   list,
+  active,
+  onNavigate,
   saved,
   onSave,
   onPreview,
@@ -33,15 +37,16 @@ export default memo(function IconBox({
   return (
     <div
       className="icon-card"
+      onFocus={() => onNavigate(title)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <button
+        tabIndex={active ? 0 : -1}
         className="icon-stage"
         aria-label={`Preview ${title}`}
         aria-haspopup="dialog"
         onClick={() => onPreview(title)}
-        title={title}
       >
         <PixelIconCardHoverContext.Provider value={hovered}>
           <Icon size={list ? 40 : 48} />
@@ -50,6 +55,7 @@ export default memo(function IconBox({
         {list && <span className="icon-category">{getCategory(title)}</span>}
       </button>
       <button
+        tabIndex={active ? 0 : -1}
         className="card-action save"
         aria-label={`Save ${title}`}
         aria-pressed={saved}
@@ -59,6 +65,7 @@ export default memo(function IconBox({
         <Bookmark size={15} fill={saved ? "currentColor" : "none"} />
       </button>
       <button
+        tabIndex={active ? 0 : -1}
         className="card-action quick-copy"
         aria-label={`Copy installation command for ${title}`}
         title={`Copy ${packageManager} command${namedRegistry ? " with @grainly" : ""}`}

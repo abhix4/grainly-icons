@@ -4,22 +4,21 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Dialog } from "radix-ui";
 import { usePreference } from "@/hooks/use-preference";
 import IconPreview from "@/components/icon-preview";
-import Link from "next/link";
+
 import {
-  ArrowRight,
   ArrowDownUp,
   Bookmark,
   Search,
   SearchX,
   LayoutGrid,
   List,
-  Layers,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { ICON_LIST } from "@/icons";
 import { searchRank, getCategory, CATEGORIES } from "@/lib/icon-search";
 import IconBox from "@/components/icon-box";
-import GrainWave from "@/components/grain-wave";
+import Landscape from "@/components/landscape";
 import SelectMenu from "@/components/select-menu";
 
 const FEATURED = [
@@ -77,6 +76,7 @@ export default function Page() {
   const [savedOnly, setSavedOnly] = useState(false);
   const [bookmarks, setBookmarks] = usePreference("grainly:saved", "");
   const saved = new Set(bookmarks.split(",").filter(Boolean));
+  const [cursor, setCursor] = useState("");
   const [selection, setSelection] = useState<string | null>(null);
   const selected = icons.find(({ title }) => title === selection);
   const trigger = useRef<HTMLElement | null>(null);
@@ -91,16 +91,25 @@ export default function Page() {
       if (names.has(name)) names.delete(name);
       else names.add(name);
       setBookmarks([...names].join(","));
+      if (savedOnly && !names.has(name) && !selection) {
+        const card = document.activeElement?.closest(".icon-card");
+        const neighbor = card?.nextElementSibling ?? card?.previousElementSibling;
+        requestAnimationFrame(() => {
+          (
+            neighbor?.querySelector<HTMLElement>(".icon-stage") ??
+            library.current?.querySelector<HTMLElement>(".empty-state button")
+          )?.focus();
+        });
+      }
     },
-    [bookmarks, setBookmarks],
+    [bookmarks, setBookmarks, savedOnly, selection],
   );
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (
-        event.key === "/" &&
-        !event.ctrlKey &&
-        !event.metaKey &&
+        ((event.key === "/" && !event.ctrlKey && !event.metaKey) ||
+          (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey))) &&
         !event.altKey &&
         document.activeElement !== input.current &&
         !document.querySelector('[role="dialog"],[role="listbox"]')
@@ -111,6 +120,20 @@ export default function Page() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const section = library.current;
+    const hero = section?.previousElementSibling;
+    if (!section || !hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        section.toggleAttribute("data-pinned", !entry.isIntersecting);
+      },
+      { rootMargin: "-41px 0px 0px" },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   // Keep the first result visible when filtering from the sticky toolbar.
@@ -139,25 +162,44 @@ export default function Page() {
     if (filtered[next]) setSelection(filtered[next].title);
   }
 
+  const active = filtered.some((item) => item.title === cursor) ? cursor : filtered[0]?.title;
+
+  function navigate(event: React.KeyboardEvent<HTMLDivElement>) {
+    const direction = event.key;
+    if (
+      !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(direction) ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey
+    )
+      return;
+    const gallery = event.currentTarget;
+    const columns = list ? 1 : getComputedStyle(gallery).gridTemplateColumns.split(" ").length;
+    const current = filtered.findIndex((item) => item.title === active);
+    const targets: Record<string, number> = {
+      ArrowLeft: current - 1,
+      ArrowRight: current + 1,
+      ArrowUp: current - columns,
+      ArrowDown: current + columns,
+      Home: 0,
+      End: filtered.length - 1,
+    };
+    event.preventDefault();
+    gallery.children[targets[direction]]?.querySelector<HTMLButtonElement>(".icon-stage")?.focus();
+  }
+
   return (
-    <main className="wrap">
+    <main>
       <section className="hero" aria-labelledby="title">
-        <div>
+        <Landscape />
+        <div className="wrap introduction">
           <h1 id="title">
-            Grainly <span>Icons</span>
+            Grainly <em>Icons</em>
           </h1>
-          <p>
-            {icons.length} animated dot-matrix icons for React.
-            <br />
-            Built on Lucide. Install with shadcn.
-          </p>
-          <Link className="primary" href="/docs">
-            Get started <ArrowRight size={16} />
-          </Link>
+          <p>{icons.length} animated dot-matrix icons for React, built on Lucide.</p>
         </div>
-        <GrainWave />
       </section>
-      <section ref={library} id="icons" aria-label="Icon library">
+      <section ref={library} id="icons" className="wrap" aria-label="Icon library">
         <div className="tools">
           <div className="search">
             <label htmlFor="icon-search" aria-label="Focus search">
@@ -169,7 +211,7 @@ export default function Page() {
               type="search"
               value={query}
               aria-label="Search icons"
-              aria-keyshortcuts="/"
+              aria-keyshortcuts="/ Control+k Meta+k"
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Escape") setQuery("");
@@ -196,51 +238,74 @@ export default function Page() {
               <kbd>/</kbd>
             )}
           </div>
-          <SelectMenu
-            label="Category"
-            options={categories}
-            value={category}
-            onChange={setCategory}
-            icon={Layers}
-          />
-          <div className="view" role="group" aria-label="View">
-            <button aria-label="Grid view" aria-pressed={!list} onClick={() => setView("grid")}>
-              <LayoutGrid size={18} />
-            </button>
-            <button aria-label="List view" aria-pressed={list} onClick={() => setView("list")}>
-              <List size={19} />
-            </button>
+          <div className="library-heading">
+            <div role="group" className="collections" aria-label="Icon collection">
+              <button aria-pressed={!savedOnly} onClick={() => setSavedOnly(false)}>
+                All icons <span>{matching.length}</span>
+              </button>
+              <button aria-pressed={savedOnly} onClick={() => setSavedOnly(true)}>
+                <Bookmark size={15} /> Saved{" "}
+                {savedMatches.length > 0 && <span>{savedMatches.length}</span>}
+              </button>
+            </div>
+            <span className="sr-only" role="status">
+              {filtered.length} {savedOnly && "saved "}icons
+            </span>
+            <div className="filters">
+              <SelectMenu
+                label="Category"
+                options={categories}
+                value={category}
+                onChange={setCategory}
+                icon={SlidersHorizontal}
+              />
+              <SelectMenu
+                label="Sort icons"
+                options={orders}
+                value={order}
+                onChange={setOrder}
+                icon={ArrowDownUp}
+              />
+              <div className="view" role="group" aria-label="View">
+                <button aria-label="Grid view" aria-pressed={!list} onClick={() => setView("grid")}>
+                  <LayoutGrid size={18} />
+                </button>
+                <button aria-label="List view" aria-pressed={list} onClick={() => setView("list")}>
+                  <List size={19} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="library-heading">
-          <div role="group" className="collections" aria-label="Icon collection">
-            <button aria-pressed={!savedOnly} onClick={() => setSavedOnly(false)}>
-              All icons <span>{matching.length}</span>
-            </button>
-            <button aria-pressed={savedOnly} onClick={() => setSavedOnly(true)}>
-              <Bookmark size={15} /> Saved{" "}
-              {savedMatches.length > 0 && <span>{savedMatches.length}</span>}
-            </button>
+        {(category !== categories[0] || order !== orders[0]) && (
+          <div className="active-filters">
+            {category !== categories[0] && (
+              <button
+                aria-label={`Clear category ${category}`}
+                onClick={() => setCategory(categories[0])}
+              >
+                {category}
+                <X size={13} />
+              </button>
+            )}
+            {order !== orders[0] && (
+              <button aria-label="Reset sort order" onClick={() => setOrder(orders[0])}>
+                {order}
+                <X size={13} />
+              </button>
+            )}
           </div>
-          <span className="sr-only" role="status">
-            {filtered.length} {savedOnly && "saved "}icons
-          </span>
-          <SelectMenu
-            label="Sort icons"
-            options={orders}
-            value={order}
-            onChange={setOrder}
-            icon={ArrowDownUp}
-          />
-        </div>
+        )}
         {filtered.length ? (
-          <div className={list ? "icon-list" : "grainly-grid"}>
+          <div className={list ? "icon-list" : "grainly-grid"} onKeyDown={navigate}>
             {filtered.map(({ icon, title }) => (
               <IconBox
                 key={title}
                 icon={icon}
                 title={title}
                 list={list}
+                active={active === title}
+                onNavigate={setCursor}
                 saved={saved.has(title)}
                 onSave={toggleSaved}
                 onPreview={openPreview}
@@ -289,7 +354,14 @@ export default function Page() {
             saved={saved.has(selected.title)}
             onSave={() => toggleSaved(selected.title)}
             onMove={position >= 0 && filtered.length > 1 ? move : undefined}
-            onClose={() => (trigger.current?.isConnected ? trigger.current : input.current)?.focus()}
+            onClose={() =>
+              (trigger.current?.isConnected
+                ? trigger.current
+                : (library.current?.querySelector<HTMLElement>(
+                    ".icon-stage[tabindex='0'], .empty-state button",
+                  ) ?? input.current)
+              )?.focus()
+            }
           />
         </Dialog.Root>
       )}

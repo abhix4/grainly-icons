@@ -36,7 +36,7 @@ export default function Installation({
               checked={namedRegistry}
               onChange={(event) => setNamedRegistry(event.target.checked)}
             />
-            Use @grainly in the library
+            Use @grainly after setup
           </label>
           {preview && (
             <Link href="/docs#registry" target="_blank" rel="noopener">
