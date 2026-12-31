@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's coffee by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg>`;
+const dots = "AAAAAAAAACgoKAAAADw8PAAAADw8PAAAACgoKAAAAAAAAAAAAAAAAAAA0P///78B8P////8L8AAAAE8f8AAAAA8t8AAAAA888AAAAA888AAAAA8t8AAAAE8f8AAAAP8L8AAAAL8B8AAAAA8A4AEAQAsA0AcA0AcAgP///wIAAPn/bwAAAAAAAAAAAAAAAAAA";
 
-export default function Coffee() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Coffee(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

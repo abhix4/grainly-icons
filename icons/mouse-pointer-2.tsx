@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's mouse-pointer-2 by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mouse-pointer2 lucide-mouse-pointer-2" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAgBsAAAAAwP8BAAAAgPtvAAAAQE/+BwAAAB/QvwEAAC0A+R8AADwAgP8CAHgAAOQPAPQAQPkPAPAB+L8CANAC/gYAAMADHwAAAIBLDwAAAEBPCwAAAACfBwAAAADtAwAAAAD8AgAAAAD4AgAAAADwAAAAAAAAAAAAAAAAAAAA";
 
-export default function MousePointer2() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function MousePointer2(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

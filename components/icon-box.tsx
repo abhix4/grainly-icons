@@ -1,61 +1,92 @@
-'use client'
-import type { ElementType } from "react";
-import { motion, useReducedMotion } from "motion/react";
+"use client";
+
+import { memo, useState, type ElementType } from "react";
+import { Bookmark, Copy, Check } from "lucide-react";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-import { PixelIconCardHoverContext } from "@/utils/base-icon";
-import { useState } from "react";
-import { usePackageManager } from "@/components/package-manager-provider";
-import { getInstallCommand } from "@/lib/package-manager";
+import { PixelIconCardHoverContext } from "@/utils/pixel-icon";
+import { usePackageManager } from "./package-manager-provider";
+import { getIconCommand } from "@/lib/package-manager";
+import { getCategory } from "@/lib/icon-search";
 
 interface IconBoxProps {
-    icon: ElementType;
-    title: string;
+  icon: ElementType;
+  title: string;
+  list: boolean;
+  saved: boolean;
+  active: boolean;
+  selected: boolean;
+  onNavigate: (title: string) => void;
+  onSave: (name: string) => void;
+  onPreview: (name: string, selectCommand?: boolean) => void;
+  onClose: () => void;
 }
 
-export default function IconBox({ icon: Icon, title }: IconBoxProps){
-    const {copy, copiedText, error} = useCopyToClipboard()
-    const { packageManager } = usePackageManager();
-    const reducedMotion = useReducedMotion()
-    const [cardHovered, setCardHovered] = useState(false)
-    const rotation = [...title].reduce((sum, character) => sum + character.charCodeAt(0), 0) % 2 === 0 ? -1.5 : 1.5
-    return (
-        <div className="grainly-icon-card">
-            <motion.div
-                className="grainly-icon-stage"
-                data-copied={copiedText ? "true" : undefined}
-                whileHover={reducedMotion ? undefined : { y: -6, scale: 1.025, rotate: rotation }}
-                transition={{ type: "spring", stiffness: 720, damping: 18, mass: 0.38 }}
-                onHoverStart={() => setCardHovered(true)}
-                onHoverEnd={() => setCardHovered(false)}
-            >
-                <PixelIconCardHoverContext.Provider value={cardHovered}>
-                <Icon />
-                </PixelIconCardHoverContext.Provider>
-                <p>{title}</p>
-                <motion.button
-                    type="button"
-                    className="grainly-copy-button"
-                    aria-label={`Copy installation command for ${title}`}
-                    title={`Copy shadcn command for ${title}`}
-                    onClick={() => copy(getInstallCommand(packageManager, `https://grainlyicons.abhii.space/r/${title}.json`))}
-                    initial={false}
-                    whileTap={reducedMotion ? undefined : { scale: 0.82, rotate: -8 }}
-                    transition={{ type: "spring", stiffness: 900, damping: 16, mass: 0.28 }}
-                >
-                    <span className="grainly-copy-icon" aria-hidden="true">
-                        <svg className="grainly-copy-sheets" viewBox="0 0 18 18" fill="none">
-                            <rect x="6" y="6" width="9" height="9" rx="1.75" />
-                            <path d="M11.5 3.75A1.75 1.75 0 0 0 9.75 2H4a2 2 0 0 0-2 2v5.75a1.75 1.75 0 0 0 1.75 1.75" />
-                        </svg>
-                        <svg className="grainly-copy-check" viewBox="0 0 18 18" fill="none">
-                            <path d="m4 9.25 3.25 3.25L14 5.75" />
-                        </svg>
-                    </span>
-                </motion.button>
-                <p role="status" className={error ? "mt-2 text-xs text-red-600" : "sr-only"}>
-                    {error ?? (copiedText ? "Installation command copied" : "")}
-                </p>
-            </motion.div>
-        </div>
-    );
-}
+export default memo(function IconBox({
+  icon: Icon,
+  title,
+  list,
+  active,
+  selected,
+  onNavigate,
+  saved,
+  onSave,
+  onPreview,
+  onClose,
+}: IconBoxProps) {
+  const { copy, copiedText, error } = useCopyToClipboard();
+  const { packageManager, namedRegistry } = usePackageManager();
+  const [hovered, setHovered] = useState(false);
+  const command = getIconCommand(packageManager, title, namedRegistry);
+
+  return (
+    <div
+      className="icon-card"
+      onFocus={() => onNavigate(title)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <button
+        tabIndex={active ? 0 : -1}
+        className="icon-stage"
+        aria-label={`Preview ${title}`}
+        aria-expanded={selected}
+        aria-controls={selected ? "icon-editor" : undefined}
+        onClick={selected ? onClose : () => onPreview(title)}
+      >
+        <PixelIconCardHoverContext.Provider value={hovered}>
+          <Icon size={list ? 32 : 40} />
+        </PixelIconCardHoverContext.Provider>
+        {list && <span className="icon-title">{title}</span>}
+        {list && <span className="icon-category">{getCategory(title)}</span>}
+      </button>
+      {list && (
+        <>
+          <button
+            tabIndex={active ? 0 : -1}
+            className="card-action save"
+            aria-label={`Save ${title}`}
+            aria-pressed={saved}
+            onClick={() => onSave(title)}
+          >
+            <Bookmark size={15} fill={saved ? "currentColor" : "none"} />
+          </button>
+          <button
+            tabIndex={active ? 0 : -1}
+            className="card-action quick-copy"
+            aria-label={`Copy installation command for ${title}`}
+            data-feedback={copiedText === command || !!error}
+            onClick={async () => {
+              if (!(await copy(command))) onPreview(title, true);
+            }}
+          >
+            {copiedText === command ? <Check size={15} /> : <Copy size={15} />}
+            <span role="status" className="sr-only">
+              {error ? "Copy failed" : copiedText === command ? "Copied" : ""}
+            </span>
+          </button>
+        </>
+      )}
+      {!list && saved && <Bookmark className="saved-mark" size={12} fill="currentColor" />}
+    </div>
+  );
+});

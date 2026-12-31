@@ -9,6 +9,7 @@ import * as fs from "fs";
 import * as path from "path";
 
 const ICONS_DIR = path.join(__dirname, "..", "icons");
+const ICON_LICENSE = fs.readFileSync(path.join(__dirname, "..", "LICENSE-LUCIDE"), "utf8");
 const REGISTRY_PATH = path.join(__dirname, "..", "registry.json");
 
 // Files to exclude from registry (not actual icons)
@@ -20,7 +21,7 @@ interface RegistryItem {
   registryDependencies: string[];
   dependencies: string[];
   devDependencies: string[];
-  files: { path: string; type: "registry:ui"; content: string }[];
+  files: { path: string; target: string; type: "registry:ui"; content: string }[];
 }
 
 interface Registry {
@@ -81,12 +82,14 @@ function generateRegistryItem(filename: string): RegistryItem {
     files: [
       {
         path: `icons/${filename}`,
-        content: fs.readFileSync(path.join(ICONS_DIR, filename), "utf8"),
+        target: `icons/${filename}`,
+        content: fs.readFileSync(path.join(ICONS_DIR, filename), "utf8") + `\n/*\n${ICON_LICENSE}\n*/\n`,
         type: "registry:ui",
       },
       {
-        path: "utils/base-icon.tsx",
-        content: fs.readFileSync(path.join(ICONS_DIR, "..", "utils", "base-icon.tsx"), "utf8"),
+        path: "utils/pixel-icon.tsx",
+        target: "utils/pixel-icon.tsx",
+        content: fs.readFileSync(path.join(ICONS_DIR, "..", "utils", "pixel-icon.tsx"), "utf8"),
         type: "registry:ui",
       },
     ],

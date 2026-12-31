@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's zap by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-zap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>`;
+const dots = "AAAAAAAAAAAALgAAAACAPwAAAADgLwAAAAD4HwAAAAB+DwAAAEBfCwAAANCHBwAAAPTBAwAAAH3A//8HQB9A//8P0AcAAEAP8AEAANAH8P//AfQB0P//A30AAADAQx8AAADQ0gcAAADg9QEAAADwvQAAAAD0LwAAAAD4CwAAAAD8AgAAAAC4AAAAAAAAAAAA";
 
-export default function Zap() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Zap(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

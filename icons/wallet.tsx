@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's wallet by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>`;
+const dots = "AAAAAAAAAAAAAAAAgP///38A4P////8A8AEAAPAA8AEAAPAA8P////8H8P////8P8AAAAAAP8AAAAAAP8AAAAAAP8AAAAP4f8AAAgP8/8AAAwAc88AAAwAc88AAAgP8/8AAAAP4f8AAAAAAP8AAAAAAP8AEAAAAP4P////8PgP////8HAAAAAAAAAAAAAAAA";
 
-export default function Wallet() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Wallet(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

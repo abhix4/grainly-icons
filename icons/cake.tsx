@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's cake by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cake" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path><path d="M7 8v3"></path><path d="M12 8v3"></path><path d="M17 8v3"></path><path d="M7 4h.01"></path><path d="M12 4h.01"></path><path d="M17 4h.01"></path></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAKCAAgoAAKCAAgoAAAAAAAAAAAAAAAAAAKCAAgoAAPDAAw8AAPDAAw8AAP7//78AgP////8CwAcAANADwAMAAMADwL8AvsADwP+W/8YDwJP/lv8DwAO+AP4DwAMAAMADwAMAAMAD+P////8v+P////8vAAAAAAAAAAAAAAAA";
 
-export default function Cake() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Cake(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

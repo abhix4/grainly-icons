@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's sparkles by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg>`;
+const dots = "AAAAAAAAAADQB4ACAADwD8ADAADwD/gvAAC0HvgvAAC4LsADAAB4LYACAAA8PAAAAAA9fAAAAOkv+GsA9P8L4P8f/BoAAKQ//BoAAKQ/9P8L4P8fAOkv+GsAAAA9fAAAAAA8PAAA4At4LQAA+C+4LgAAfD20HgAAfD3wDwAA+C/wDwAA4AvQBwAAAAAAAAAA";
 
-export default function Sparkles() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Sparkles(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

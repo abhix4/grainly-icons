@@ -1,14 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's antenna by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-antenna-icon lucide-antenna"><path d="M2 12 7 2"/><path d="m7 12 5-10"/><path d="m12 12 5-10"/><path d="m17 12 5-10"/><path d="M4.5 7h15"/><path d="M12 16v6"/></svg>`;
+const dots = "AAAAAAAAAKCAAgooAPTQQw89AHzwwQcfAD300EMPAB988MEHQP////8DwP////8B0EMPPfQA8MEHH3wA9NBDDz0AfPDBBx8AKKCAAgoAAAAAAAAAAAAAAAAAAACAAgAAAADAAwAAAADAAwAAAADAAwAAAADAAwAAAADAAwAAAADAAwAAAACAAgAAAAAAAAAA";
 
-export default function Antenna() {
-  return (
-  
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
- 
-  );
+export default function Antenna(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

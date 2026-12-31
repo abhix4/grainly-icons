@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { useEffect, useRef, useState } from "react";
 
 export const useCopyToClipboard = () => {
@@ -6,18 +6,26 @@ export const useCopyToClipboard = () => {
   const [error, setError] = useState<string | null>(null);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+    },
+    [],
+  );
 
   const copy = async (text: string) => {
     if (resetTimer.current) clearTimeout(resetTimer.current);
     setCopiedText(null);
     setError(null);
 
+    const fail = (message: string) => {
+      setError(message);
+      resetTimer.current = setTimeout(() => setError(null), 3000);
+    };
+
     if (!navigator.clipboard) {
-      setError('Clipboard API not available');
-      return;
+      fail("Clipboard API not available");
+      return false;
     }
 
     try {
@@ -26,8 +34,10 @@ export const useCopyToClipboard = () => {
       setError(null);
       // Reset success message after 2 seconds
       resetTimer.current = setTimeout(() => setCopiedText(null), 2000);
+      return true;
     } catch {
-      setError('Failed to copy');
+      fail("Failed to copy");
+      return false;
     }
   };
 

@@ -1,15 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's alarm-clock-check by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alarm-clock-check-icon lucide-alarm-clock-check"><circle cx="12" cy="13" r="8"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/><path d="m9 13 2 2 4-4"/></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAoAAKAAgAsAAOAC4AL5b4ALuID//wIuKPQX1B8oALwAAD4AAC4AALgAQA8AAPABgAcAoNACwAcAuNADwAMKLsADwAOuC8ADwAf4AtADgAegANACQA8AAPABAC4AALgAAL0AAH4AAP4X1L8AgJ////YCgAL5b4ACAAAAAAAAAAAAAAAA";
 
-
-export default function AlarmClockCheck() {
-  return (
-   
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  
-  );
+export default function AlarmClockCheck(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

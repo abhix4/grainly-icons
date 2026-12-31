@@ -1,49 +1,35 @@
 import type { Metadata } from "next";
-import { Inter, Quicksand } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import { cn } from "@/lib/utils";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { PackageManagerProvider } from "@/components/package-manager-provider";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-ui",
-  display: "optional",
-});
-
-const quicksand = Quicksand({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-quicksand",
-  display: "optional",
-});
-
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://grainlyicons.abhii.space"),
-  title: "Grainly",
-  description: "Animated grainy icons",
+  title: "Grainly Icons",
+  description:
+    "Animated dot-matrix icons for React, built on Lucide and available through the shadcn CLI.",
   openGraph: {
-    title: "Grainly",
-    description: "Animated grainy icons",
+    title: "Grainly Icons",
+    description:
+      "Animated dot-matrix icons for React, built on Lucide and available through the shadcn CLI.",
     url: "/",
     siteName: "Grainly",
     images: [
       {
         url: "/og-image.png",
-        width: 1672,
-        height: 941,
+        width: 1440,
+        height: 918,
         alt: "Grainly icons",
       },
     ],
     type: "website",
   },
   icons: {
-    icon: "/grain.png",
-    shortcut: "/grain.png",
-    apple: "/grain.png",
+    icon: "/grainly.svg",
+    shortcut: "/grainly.svg",
   },
 };
 
@@ -55,13 +41,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", inter.variable, quicksand.variable)}
+      suppressHydrationWarning
+      className={cn("h-full", "antialiased", GeistSans.variable, GeistMono.variable)}
     >
-      <body className="min-h-full bg-[#fff]">
-        <Navbar/>
-        <PackageManagerProvider>
-          <TooltipProvider>{children}</TooltipProvider>
-        </PackageManagerProvider>
+      <body className="min-h-full">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+          try {
+            if (localStorage.getItem("grainly-theme") === "dark") document.documentElement.classList.add("dark");
+          } catch {}
+        `,
+          }}
+        />
+        <Navbar />
+        <PackageManagerProvider>{children}</PackageManagerProvider>
       </body>
     </html>
   );

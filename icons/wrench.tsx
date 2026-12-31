@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's wrench by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-wrench" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg>`;
+const dots = "AAAAAAAAAAAA6BsAAABA/z8AAADQGy4AAADwgQsAAAC44AIeAAB4tIAvAAA8tOA/AAA84Lo8AAB4gC8tAAB8AAUuAAAuAEAPAIALFOQHAOAC/v8BALiA7ysAAC7gAgAAgAu4AAAA4AIuAAAAuIALAAAAPOACAAAAfLgAAAAA+C8AAAAA4AsAAAAAAAAAAAAA";
 
-export default function Wrench() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function Wrench(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's globe by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>`;
+const dots = "AAAAAAAAAAD5bwAAAOD//wsAAPj6ry8AAH98Pf0AgAsuuOAC4AMf9MAL8EEL4EEPtIAH0AIeeIAH0AItPMADwAM8/P////8//P////8/PMADwAM8eIAH0AIttIAH0AIe8EEL4EEP4AMf9MALgAsuuOACAH98Pf0AAPj6ry8AAOD//wsAAAD5bwAAAAAAAAAA";
 
-export default function Globe() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Globe(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

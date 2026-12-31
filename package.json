@@ -7,11 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "registry:build": "npx tsx scripts/build-registry.ts"
+    "test": "tsx scripts/check-registry.ts",
+    "landscape:build": "tsx scripts/build-landscape.ts",
+    "icons:build": "tsx scripts/build-icons.ts",
+    "registry:build": "tsx scripts/build-registry.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "geist": "^1.10.0",
     "lucide-react": "^1.17.0",
     "motion": "^12.40.0",
     "next": "16.2.7",
@@ -29,6 +33,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

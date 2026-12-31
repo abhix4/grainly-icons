@@ -1,14 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's ampersand by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ampersand-icon lucide-ampersand"><path d="M16 12h3"/><path d="M17.5 12a8 8 0 0 1-8 8A4.5 4.5 0 0 1 5 15.5c0-6 8-4 8-8.5a3 3 0 1 0-6 0c0 3 2.5 8.5 12 13"/></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAAAAAAAAAAC+AAAAAMD/AwAAAOCCCwAAAPAADwAAAPAADwAAAPCBCwAAAOD6AwAAANC/AAAAAPQPgL8AAL0fgL8AAC59AB4AAA/4AQ8AAA/gRwsAAA9A7wcAAC4A/QIAALxA/h8AAPT/X74AAIC/AbQAAAAAAAAAAAAAAAAAAAAAAAAA";
 
-export default function Ampersand() {
-  return (
-  
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
- 
-  );
+export default function Ampersand(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

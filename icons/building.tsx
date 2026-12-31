@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's building by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building" aria-hidden="true"><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M12 6h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M16 6h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path><path d="M8 6h.01"></path><path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path><rect x="4" y="2" width="16" height="20" rx="2"></rect></svg>`;
+const dots = "AAAAAAAAAP7//78AgP////8CwAcAANADwAMAAMADwIOCgsIDwIOCgsIDwAMAAMADwAMAAMADwIOCgsIDwIOCgsIDwAMAAMADwAMAAMADwIOCgsIDwIOCgsIDwAMAAMADwAMAAMADwAP9f8ADwAP//8ADwAMP8MADwAcP8NADgP////8CAP7//78AAAAAAAAA";
 
-export default function Building() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Building(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

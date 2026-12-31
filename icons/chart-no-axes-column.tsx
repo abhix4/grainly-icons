@@ -1,12 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's chart-no-axes-column by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg class="lucide lucide-chart-no-axes-column" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 21v-6" /><path d="M12 21V3" /><path d="M19 21V9" /></svg>`;
+const dots = "AAAAAAAAAAAAAAAAAACAAgAAAADAAwAAAADAAwAAAADAAwAAAADAAwAAAADAAwAAAADAA6AAAADAA/AAAADAA/AAAADAA/AAAADAA/AAAADAA/AAAArAA/AAAA/AA/AAAA/AA/AAAA/AA/AAAA/AA/AAAA/AA/AAAA/AA/AAAAqAAqAAAAAAAAAAAAAAAAAA";
 
-export default function ChartNoAxesColumn() {
-  return (
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
-  );
+export default function ChartNoAxesColumn(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

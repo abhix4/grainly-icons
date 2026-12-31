@@ -1,14 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's annoyed by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-annoyed-icon lucide-annoyed"><circle cx="12" cy="12" r="10"/><path d="M8 15h8"/><path d="M8 9h2"/><path d="M14 9h2"/></svg>`;
+const dots = "AAAAAAAAAAD5bwAAAOD//wsAAPgGkC8AAH8AAP0AgAsAAOAC4AMAAMAL8AEAAEAPtIAv+AIeeIAv+AItPAAAAAA8PAAAAAA8PAAAAAA8PAAAAAA8eID//wIttID//wIe8AEAAEAP4AMAAMALgAsAAOACAH8AAP0AAPgGkC8AAOD//wsAAAD5bwAAAAAAAAAA";
 
-export default function Annoyed() {
-  return (
-  
-    <PixelIcon
-      svgString={SVG}
-      size={50}
-    />
- 
-  );
+export default function Annoyed(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }

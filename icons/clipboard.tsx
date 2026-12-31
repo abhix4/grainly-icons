@@ -1,7 +1,8 @@
-import { PixelIcon } from "@/utils/base-icon";
+// Generated from Lucide's clipboard by scripts/build-icons.ts.
+import { PixelIcon, type IconProps } from "@/utils/pixel-icon";
 
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>`;
+const dots = "AAAAAAAAAED//wEAAMD//wMAAP4DwL8AgP8DwP8CwMf//9MDwEP//8EDwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAMAAMADwAcAANADgP////8CAP7//78AAAAAAAAA";
 
-export default function Clipboard() {
-  return <PixelIcon svgString={SVG} size={50} />;
+export default function Clipboard(props: IconProps) {
+  return <PixelIcon dots={dots} {...props} />;
 }
