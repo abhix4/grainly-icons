@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistSerif } from "geist/font/serif";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Navbar from "@/components/navbar";
@@ -43,13 +42,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(
-        "h-full",
-        "antialiased",
-        GeistSans.variable,
-        GeistMono.variable,
-        GeistSerif.variable,
-      )}
+      className={cn("h-full", "antialiased", GeistSans.variable, GeistMono.variable)}
     >
       <body className="min-h-full">
         <script

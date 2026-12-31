@@ -16,7 +16,7 @@ The collection currently contains 224 icons. The website and registry are genera
 
 - Press `/` to search by name or keyword, filter by category, and switch between grid and list views.
 - Press Enter for the first search result. Use the arrow keys to browse the grid or step between previews.
-- Preview sizes and colors in light or dark mode, then copy the matching React example.
+- Select an icon to change its size and color just below its row. Copy the install command or JSX, or choose **Show code** to inspect both. Press Escape to return to the gallery.
 - Bookmark icons on this device. The library also remembers the layout and preferred install command.
 - Hover over an icon to animate its dots. The renderer respects reduced motion preferences.
 - Copy a shadcn CLI install command for an individual icon.

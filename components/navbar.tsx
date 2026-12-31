@@ -37,9 +37,6 @@ export default function Navbar() {
           <Image width={34} height={34} alt="" src="/grainly.svg" />
           Grainly
         </Link>
-        <Link href="/#icons" aria-current={!docs ? "page" : undefined}>
-          Icons
-        </Link>
         <Link href="/docs" aria-current={docs ? "page" : undefined}>
           Docs
         </Link>
@@ -48,7 +45,6 @@ export default function Navbar() {
           className="theme"
           aria-label="Toggle dark mode"
           aria-pressed={dark}
-          title={dark ? "Switch to light mode" : "Switch to dark mode"}
           onClick={toggleTheme}
         >
           <Moon size={18} />

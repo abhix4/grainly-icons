@@ -6,45 +6,41 @@ import { usePackageManager } from "./package-manager-provider";
 import PackageManagerSelector from "./package-manager-selector";
 import CodeBlock from "./code-block";
 
+export function RegistryOption({ showLink = false }: { showLink?: boolean }) {
+  const { namedRegistry, setNamedRegistry } = usePackageManager();
+  return (
+    <div className="registry-option">
+      <label>
+        <input
+          type="checkbox"
+          checked={namedRegistry}
+          onChange={(event) => setNamedRegistry(event.target.checked)}
+        />
+        Use @grainly after setup
+      </label>
+      {showLink && <Link href="/docs#registry">Registry setup</Link>}
+    </div>
+  );
+}
+
 export default function Installation({
   title,
   mode = "direct",
 }: {
   title: string;
-  mode?: "direct" | "named" | "preview";
+  mode?: "direct" | "named";
 }) {
-  const { packageManager, namedRegistry, setNamedRegistry } = usePackageManager();
-
-  const preview = mode === "preview";
+  const { packageManager } = usePackageManager();
   const named = mode === "named";
 
   return (
     <>
-      <div className="preview-row">
-        {preview && <h3>Installation</h3>}
-        <PackageManagerSelector />
-      </div>
+      <PackageManagerSelector />
       <CodeBlock
         label={named ? "named installation command" : "installation command"}
-        code={getIconCommand(packageManager, title, preview ? namedRegistry : named)}
+        code={getIconCommand(packageManager, title, named)}
       />
-      {(preview || named) && (
-        <div className="registry-option">
-          <label>
-            <input
-              type="checkbox"
-              checked={namedRegistry}
-              onChange={(event) => setNamedRegistry(event.target.checked)}
-            />
-            Use @grainly after setup
-          </label>
-          {preview && (
-            <Link href="/docs#registry" target="_blank" rel="noopener">
-              Registry setup
-            </Link>
-          )}
-        </div>
-      )}
+      {named && <RegistryOption />}
     </>
   );
 }

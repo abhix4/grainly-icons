@@ -19,10 +19,10 @@ export default function CodeBlock({ code, label }: { code: string; label: string
       <pre>
         <code ref={source}>{code}</code>
       </pre>
-      <button aria-label={`Copy ${label}`} title={`Copy ${label}`} onClick={copyCode}>
+      <button aria-label={`Copy ${label}`} onClick={copyCode}>
         {copiedText === code ? <Check size={16} /> : <Copy size={16} />}
       </button>
-      <span role="status">
+      <span role="status" className={error ? "copy-error" : "sr-only"}>
         {error ? "Copy the selected text manually" : copiedText === code ? "Copied" : ""}
       </span>
     </div>

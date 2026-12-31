@@ -1,5 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
-
 export default function Github() {
   return (
     <a
@@ -14,7 +12,6 @@ export default function Github() {
         />
       </svg>
       <span>GitHub</span>
-      <ArrowUpRight size={14} />
     </a>
   );
 }
