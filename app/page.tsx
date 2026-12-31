@@ -195,9 +195,9 @@ export default function Page() {
 
   return (
     <main>
-      <section className="hero" aria-labelledby="title">
+      <section className="wrap hero" aria-labelledby="title">
         <Landscape />
-        <div className="wrap introduction">
+        <div className="introduction">
           <h1 id="title">
             Grainly <span>Icons</span>
           </h1>

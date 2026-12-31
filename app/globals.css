@@ -160,7 +160,7 @@ body {
 }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-.wrap { width: min(92%, var(--content-width)); margin-inline: auto; }
+.wrap { width: min(100% - 32px, var(--content-width)); margin-inline: auto; }
 
 .nav-inner, .nav-inner a { display:flex; align-items:center; }
 .nav-inner { height:84px; gap:24px; }
@@ -201,8 +201,14 @@ button { cursor: pointer; }
 .theme:hover { background:var(--line); }
 .theme .lucide-sun, .dark .theme .lucide-moon { display:none; }
 .dark .theme .lucide-sun { display:block; }
-.hero { position:relative; height:222px; text-align:center; padding-top:14px; }
-.introduction { position:relative; }
+.hero {
+  position: relative;
+  text-align: center;
+  padding-block: 14px 104px;
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
+}
+.introduction { position: relative; }
 .hero h1 {
   font-size:clamp(54px, 5vw, 70px);
   font-weight:610;
@@ -227,17 +233,18 @@ button { cursor: pointer; }
 }
 .landscape {
   position: absolute;
-  inset: 28px 0 0;
+  inset: auto 0 0;
+  height: 144px;
   pointer-events: none;
   --ridge: url("/ridge.png");
 }
 .dark .landscape { --ridge: url("/ridge-night.png"); }
 .landscape::before, .landscape::after { content:""; position: absolute; }
 .landscape::before {
-  width: clamp(54px, 5vw, 76px);
+  width: 8%;
   aspect-ratio: 1;
-  left: max(78%, 50% + 245px);
-  top: 36%;
+  left: 88%;
+  top: 30%;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: #ff6538;
@@ -250,9 +257,9 @@ button { cursor: pointer; }
 }
 .landscape svg {
   position: absolute;
-  width: clamp(60px, 6vw, 96px);
-  left: 19%;
-  top: 16%;
+  width: clamp(34px, 10%, 66px);
+  left: 7%;
+  top: 9%;
   color: #264276;
 }
 .dark .landscape svg { color: #aac2fd; }
@@ -588,8 +595,6 @@ button { cursor: pointer; }
 .docs h2 span { font-size: 14px; font-weight: 400; color: var(--secondary-text); letter-spacing: 0; margin-left: 4px; }
 
 @media (max-width: 1070px) {
-  .landscape { top:49px; }
-  .landscape svg { left:14%; top:15%; }
   .hero p { font-size:15px; }
   .hero h1 span {
     background-image:radial-gradient(circle, var(--brand) 1.22px, transparent 1.49px);
@@ -599,18 +604,15 @@ button { cursor: pointer; }
 @media (max-width:790px) {
   .docs { display:block; padding-block:42px 72px; }
   .docs nav { display:none; }
-  .landscape svg { left:12%; top:17%; }
 }
 @media (max-width: 680px) {
-  .wrap { width:calc(100% - 32px); }
   .nav-inner { height:66px; gap:18px; }
-  .hero { padding-top:14px; height:205px; }
+  .hero { padding-bottom:90px; }
   .hero h1 { font-size:clamp(41px, 12vw, 56px); }
   .hero p { margin:10px auto 0; font-size:14px; max-width:260px; }
-  .landscape { top:77px; --ridge:url("/ridge-small.png"); }
+  .landscape { height:118px; --ridge:url("/ridge-small.png"); }
   .dark .landscape { --ridge:url("/ridge-night-small.png"); }
-  .landscape::before { width:36px; left:85%; top:27%; }
-  .landscape svg { width:42px; left:9%; top:19%; }
+  .landscape::before { width:clamp(31px, 10%, 46px); }
   #icons { padding-top:4px; }
   .search input { font-size:16px; }
   .search kbd { display:none; }
@@ -650,8 +652,6 @@ button { cursor: pointer; }
 @media (max-width:370px) {
   .nav-inner { gap:14px; }
   .hero p { font-size:13px; }
-  .landscape svg { left:6%; top:24%; width:32px; }
-  .landscape::before { left:87%; width:31px; }
   .copy-actions button { font-size:13px; }
   .preview-code .grainly-package-manager button { padding-inline:6px; }
   .registry-option { column-gap:5px; }
