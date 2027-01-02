@@ -32,34 +32,82 @@ export function useIconMotion(hovered: boolean) {
   );
 }
 
-// Each cell has two bits of coverage. Keep the three compact paths at rest.
-// Only the hovered icon needs individually addressable dots.
-function dotPaths(dots: string, separate: boolean) {
-  const paths = ["", "", "", ""];
+const sourceGrid = 24;
+
+function dotLayout(size: number | string) {
+  const pixels = Number(typeof size === "string" ? size.replace(/px$/, "") : size);
+  if (pixels > 0 && pixels < 28) {
+    // Keep one cell per pixel for fine details like the keys on Keyboard.
+    const grid = Math.min(sourceGrid, Math.max(12, Math.round(pixels)));
+    return { grid, compact: true, diameter: 0.96, origin: -0.5 };
+  }
+  if (pixels >= 28 && pixels < 48) {
+    // Two pixels per dot, aligned to pixel centers at 1×.
+    const grid = Math.round(pixels / 2);
+    return { grid, compact: false, diameter: 0.86, origin: -0.75 };
+  }
+  const origin = pixels > 0 && pixels % 48 === 0 ? -0.5 - 12 / pixels : -0.5;
+  return { grid: sourceGrid, compact: false, diameter: pixels >= 64 ? 0.84 : 0.91, origin };
+}
+
+function dotMask(dots: string, grid: number, compact: boolean) {
   const bytes = atob(dots);
-  const marks = [];
-  for (let i = 0; i < bytes.length; i++) {
-    const packed = bytes.charCodeAt(i);
-    for (let j = 0; j < 4; j++) {
-      const level = (packed >> (2 * j)) & 3;
-      if (!level) continue;
-      const cell = 4 * i + j;
-      const d = `M${cell % 24} ${Math.floor(cell / 24)}h0`;
-      if (separate) marks.push(<path key={cell} d={d} opacity={level / 3} />);
-      else paths[level] += d;
+  const source = new Uint8Array(sourceGrid * sourceGrid);
+  for (let i = 0; i < source.length; i++) {
+    source[i] = (bytes.charCodeAt(i >> 2) >> (2 * (i % 4))) & 3;
+  }
+  if (grid === sourceGrid && !compact) return source;
+
+  // Average the coverage in each output cell instead of dropping thin strokes.
+  // Use integer boundaries so mirrored edges receive identical weights.
+  const mask = new Uint8Array(grid * grid);
+  for (let y = 0; y < grid; y++) {
+    const top = y * sourceGrid;
+    const bottom = top + sourceGrid;
+    for (let x = 0; x < grid; x++) {
+      const left = x * sourceGrid;
+      const right = left + sourceGrid;
+      let ink = 0;
+      for (let row = Math.floor(top / grid); row * grid < bottom; row++) {
+        const height = Math.min(bottom, (row + 1) * grid) - Math.max(top, row * grid);
+        for (let col = Math.floor(left / grid); col * grid < right; col++) {
+          const width = Math.min(right, (col + 1) * grid) - Math.max(left, col * grid);
+          ink += source[row * sourceGrid + col] * width * height;
+        }
+      }
+      // Boost partial coverage to compensate for the gaps. At one pixel per
+      // cell alternate the ink strength so adjacent pixels stay distinct.
+      const peak = compact && (x + y) % 2 ? 1 : 3;
+      mask[y * grid + x] = Math.min(peak, Math.round((1.6 * ink) / (sourceGrid * sourceGrid)));
     }
+  }
+  return mask;
+}
+
+// Keep at most three paths at rest. Only the hovered icon needs separate dots.
+function dotPaths(mask: Uint8Array, grid: number, separate: boolean) {
+  const paths = ["", "", "", ""];
+  const marks = [];
+  for (let i = 0; i < mask.length; i++) {
+    const level = mask[i];
+    if (!level) continue;
+    const d = `M${i % grid} ${Math.floor(i / grid)}h0`;
+    if (separate) marks.push(<path key={i} d={d} opacity={level / 3} />);
+    else paths[level] += d;
   }
   return separate ? marks : paths.map((d, level) => d && <path key={level} d={d} opacity={level / 3} />);
 }
 
-function TwinklingDots({ dots }: { dots: string }) {
+function TwinklingDots({ mask, grid }: { mask: Uint8Array; grid: number }) {
   const group = useRef<SVGGElement>(null);
-  const marks = useMemo(() => dotPaths(dots, true), [dots]);
+  const marks = useMemo(() => dotPaths(mask, grid, true), [mask, grid]);
 
   useEffect(() => {
     if (!group.current) return;
     const elements = Array.from(group.current.querySelectorAll("path"));
-    const count = Math.min(30, elements.length);
+    // A compact glyph like Minus can have fewer than 30 dots. Keep some lit
+    // so each shuffle still changes the pattern.
+    const count = elements.length <= 30 ? Math.ceil(elements.length / 2) : 30;
     const transition = { duration: 0.08, ease: "easeInOut" } as const;
     let dimmed = new Set<SVGPathElement>();
 
@@ -100,26 +148,22 @@ export function PixelIcon({
   children,
   ...props
 }: IconProps & { dots: string }) {
-  const still = useMemo(() => dotPaths(dots, false), [dots]);
+  const { grid, compact, diameter, origin } = dotLayout(props.width ?? size);
+  const mask = useMemo(() => dotMask(dots, grid, compact), [dots, grid, compact]);
+  const still = useMemo(() => dotPaths(mask, grid, false), [mask, grid]);
   const [hovered, setHovered] = useState(false);
   const fromCard = useContext(PixelIconCardHoverContext);
   const playing = useIconMotion(hovered) || fromCard;
   const labelled = props["aria-label"] || props["aria-labelledby"];
-  const pixels = Number(size);
-  // Smaller dots need more ink. At display sizes, leave space between them.
-  const diameter = pixels <= 32 ? 1 : pixels >= 64 ? 0.84 : 0.91;
-  // Even-pixel spacing lands dot centers between physical pixels at 1×.
-  const origin = pixels > 0 && pixels % 48 === 0 ? -0.5 - 12 / pixels : -0.5;
-
   return (
     <svg
       width={size}
       height={size}
-      viewBox={`${origin} ${origin} 24 24`}
+      viewBox={`${origin} ${origin} ${grid} ${grid}`}
       fill="none"
       stroke="currentColor"
       strokeWidth={diameter}
-      strokeLinecap="round"
+      strokeLinecap={compact ? "square" : "round"}
       aria-hidden={labelled ? undefined : true}
       role={labelled ? "img" : undefined}
       {...props}
@@ -133,7 +177,7 @@ export function PixelIcon({
       }}
     >
       {children}
-      {playing ? <TwinklingDots dots={dots} /> : still}
+      {playing ? <TwinklingDots mask={mask} grid={grid} /> : still}
     </svg>
   );
 }

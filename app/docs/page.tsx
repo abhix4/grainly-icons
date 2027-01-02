@@ -67,8 +67,9 @@ export default function DocsPage() {
           <h2>Customization</h2>
           <p>
             Icons inherit text color and default to 50 pixels. Set <code>size</code> and{" "}
-            <code>color</code> directly, or use <code>className</code> and <code>style</code>. Try 48 or
-            96 pixels to see individual dots clearly.
+            <code>color</code> directly, or use <code>className</code> and <code>style</code>. For
+            small icons, pass the final pixel size, such as <code>size={"{24}"}</code>, so the dot
+            spacing matches the space available.
           </p>
           <p>
             Decorative icons are hidden from screen readers. Give a standalone icon an{" "}
