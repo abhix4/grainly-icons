@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { ICON_LIST } from "../icons";
 import { getIconCommand, PACKAGE_MANAGERS, registryTemplate } from "../lib/package-manager";
 import { searchRank } from "../lib/icon-search";
@@ -54,10 +56,26 @@ for (const { title, icon } of ICON_LIST) {
 }
 
 assert.match(registryTemplate, /^https?:\/\/[^\s"]+\/\{name\}\.json$/);
+// Smaller grids must keep the glyphs distinct, including before hydration.
+for (const size of [16, 20, 24, 32, 36, 40, 48]) {
+  const shapes = new Set<string>();
+  for (const { title, icon } of ICON_LIST) {
+    const svg = renderToStaticMarkup(createElement(icon, { size }));
+    const paths = [...svg.matchAll(/<path [^>]*d="([^"]+)"/g)].map((match) => match[1]);
+    const label = `${title} at ${size}px`;
+    assert.ok(paths.length > 0 && paths.length <= 3, label);
+    const grid = size <= 24 ? size : size / 2;
+    assert.ok(svg.includes(` ${grid} ${grid}"`), label);
+    assert.ok(svg.includes(`stroke-linecap="${size <= 24 ? "square" : "round"}"`), label);
+    const shape = paths.join("|");
+    assert.ok(!shapes.has(shape), `Duplicate icon: ${label}`);
+    shapes.add(shape);
+  }
+}
 assert.equal(searchRank("shopping-cart", "Shopping Cart"), 0);
 assert.ok(searchRank("x", "x") < searchRank("box", "x"));
 assert.ok(Number.isFinite(searchRank("house", "home")));
 assert.equal(searchRank("heart", "home"), Infinity);
 console.log(
-  `Verified ${titles.length} icon sources and shadcn entries, both install formats, all four package managers and search.`,
+  `Verified ${titles.length} icons at seven sizes, shadcn entries, both install formats, all four package managers and search.`,
 );
