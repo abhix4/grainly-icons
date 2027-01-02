@@ -66,10 +66,10 @@ export default function DocsPage() {
         <section id="props">
           <h2>Customization</h2>
           <p>
-            Icons inherit text color and default to 50 pixels. Set <code>size</code> and{" "}
-            <code>color</code> directly, or use <code>className</code> and <code>style</code>. For
-            small icons, pass the final pixel size, such as <code>size={"{24}"}</code>, so the dot
-            spacing matches the space available.
+            Icons inherit text color and default to 50 pixels. Use <code>size={"{16}"}</code> for
+            a 16 px icon or <code>size=&quot;1em&quot;</code> to match the surrounding text. The dot spacing
+            also adapts when you change the size with CSS. Set <code>color</code> directly or use{" "}
+            <code>className</code> and <code>style</code>.
           </p>
           <p>
             Decorative icons are hidden from screen readers. Give a standalone icon an{" "}

@@ -1,7 +1,8 @@
 "use client";
 
 import {
-  createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore,
+  createContext, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState,
+  useSyncExternalStore,
   type ComponentProps,
 } from "react";
 import { animate } from "motion/mini";
@@ -34,20 +35,51 @@ export function useIconMotion(hovered: boolean) {
 
 const sourceGrid = 24;
 
-function dotLayout(size: number | string) {
-  const pixels = Number(typeof size === "string" ? size.replace(/px$/, "") : size);
+// A single observer tracks CSS sizing across the gallery. The SVG viewport
+// stays stable while its contents animate.
+const sizeListeners = new WeakMap<Element, (pixels: number) => void>();
+let sizeObserver: ResizeObserver | undefined;
+
+function useIconSize(size: number | string, ref: IconProps["ref"]) {
+  const svg = useRef<SVGSVGElement>(null);
+  useImperativeHandle(ref, () => svg.current!, []);
+  const initial = Math.round(Number(typeof size === "string" ? size.replace(/px$/, "") : size));
+  const [override, setOverride] = useState<number>();
+
+  useEffect(() => {
+    const node = svg.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    sizeObserver ??= new ResizeObserver((entries) => {
+      for (const { target, contentRect } of entries) {
+        const pixels = Math.round(Math.min(contentRect.width, contentRect.height));
+        if (pixels > 0) sizeListeners.get(target)?.(pixels);
+      }
+    });
+    sizeListeners.set(node, (pixels) => setOverride(pixels === initial ? undefined : pixels));
+    sizeObserver.observe(node);
+    return () => {
+      sizeObserver?.unobserve(node);
+      sizeListeners.delete(node);
+    };
+  }, [initial]);
+
+  return { svg, pixels: override ?? initial };
+}
+
+function dotLayout(pixels: number) {
   if (pixels > 0 && pixels < 28) {
     // Keep one cell per pixel for fine details like the keys on Keyboard.
-    const grid = Math.min(sourceGrid, Math.max(12, Math.round(pixels)));
-    return { grid, compact: true, diameter: 0.96, origin: -0.5 };
+    const grid = Math.max(12, pixels);
+    return { grid, span: grid, compact: true, diameter: 0.98, origin: -0.5 };
   }
   if (pixels >= 28 && pixels < 48) {
-    // Two pixels per dot, aligned to pixel centers at 1×.
-    const grid = Math.round(pixels / 2);
-    return { grid, compact: false, diameter: 0.86, origin: -0.75 };
+    // At odd sizes the extra pixel goes in the margin, keeping dot centers
+    // exactly two pixels apart.
+    const span = pixels / 2;
+    return { grid: Math.floor(span), span, compact: false, diameter: 0.86, origin: -0.75 };
   }
   const origin = pixels > 0 && pixels % 48 === 0 ? -0.5 - 12 / pixels : -0.5;
-  return { grid: sourceGrid, compact: false, diameter: pixels >= 64 ? 0.84 : 0.91, origin };
+  return { grid: sourceGrid, span: sourceGrid, compact: false, diameter: pixels >= 64 ? 0.84 : 0.91, origin };
 }
 
 function dotMask(dots: string, grid: number, compact: boolean) {
@@ -75,32 +107,43 @@ function dotMask(dots: string, grid: number, compact: boolean) {
           ink += source[row * sourceGrid + col] * width * height;
         }
       }
-      // Boost partial coverage to compensate for the gaps. At one pixel per
-      // cell alternate the ink strength so adjacent pixels stay distinct.
-      const peak = compact && (x + y) % 2 ? 1 : 3;
-      mask[y * grid + x] = Math.min(peak, Math.round((1.6 * ink) / (sourceGrid * sourceGrid)));
+      const coverage = ink / (3 * sourceGrid * sourceGrid);
+      if (compact) {
+        // Mirror the texture around both axes. A checkerboard starting at
+        // one corner gives opposite edges of even-sized icons different ink.
+        const phase = Math.min(x, grid - 1 - x) + Math.min(y, grid - 1 - y);
+        const level = coverage < 0.12 ? 0 : coverage < 0.29 ? 1 : coverage < 0.48 ? 2 : 3;
+        mask[y * grid + x] = phase % 2 ? Math.min(2, level) : level;
+      } else {
+        mask[y * grid + x] = Math.min(3, Math.round(4.8 * coverage));
+      }
     }
   }
   return mask;
 }
 
 // Keep at most three paths at rest. Only the hovered icon needs separate dots.
-function dotPaths(mask: Uint8Array, grid: number, separate: boolean) {
+const compactInk = [0, 0.38, 0.56, 1];
+const regularInk = [0, 1 / 3, 2 / 3, 1];
+
+type DotPattern = { mask: Uint8Array; grid: number; ink: number[] };
+
+function dotPaths({ mask, grid, ink }: DotPattern, separate: boolean) {
   const paths = ["", "", "", ""];
   const marks = [];
   for (let i = 0; i < mask.length; i++) {
     const level = mask[i];
     if (!level) continue;
     const d = `M${i % grid} ${Math.floor(i / grid)}h0`;
-    if (separate) marks.push(<path key={i} d={d} opacity={level / 3} />);
+    if (separate) marks.push(<path key={i} d={d} opacity={ink[level]} />);
     else paths[level] += d;
   }
-  return separate ? marks : paths.map((d, level) => d && <path key={level} d={d} opacity={level / 3} />);
+  return separate ? marks : paths.map((d, level) => d && <path key={level} d={d} opacity={ink[level]} />);
 }
 
-function TwinklingDots({ mask, grid }: { mask: Uint8Array; grid: number }) {
+function TwinklingDots({ pattern }: { pattern: DotPattern }) {
   const group = useRef<SVGGElement>(null);
-  const marks = useMemo(() => dotPaths(mask, grid, true), [mask, grid]);
+  const marks = useMemo(() => dotPaths(pattern, true), [pattern]);
 
   useEffect(() => {
     if (!group.current) return;
@@ -146,20 +189,27 @@ export function PixelIcon({
   onMouseEnter,
   onMouseLeave,
   children,
+  ref,
   ...props
 }: IconProps & { dots: string }) {
-  const { grid, compact, diameter, origin } = dotLayout(props.width ?? size);
-  const mask = useMemo(() => dotMask(dots, grid, compact), [dots, grid, compact]);
-  const still = useMemo(() => dotPaths(mask, grid, false), [mask, grid]);
+  const { svg, pixels } = useIconSize(props.width ?? size, ref);
+  const { grid, span, compact, diameter, origin } = dotLayout(pixels);
+  const pattern = useMemo(() => ({
+    grid,
+    mask: dotMask(dots, grid, compact),
+    ink: compact ? compactInk : regularInk,
+  }), [dots, grid, compact]);
+  const still = useMemo(() => dotPaths(pattern, false), [pattern]);
   const [hovered, setHovered] = useState(false);
   const fromCard = useContext(PixelIconCardHoverContext);
   const playing = useIconMotion(hovered) || fromCard;
   const labelled = props["aria-label"] || props["aria-labelledby"];
   return (
     <svg
+      ref={svg}
       width={size}
       height={size}
-      viewBox={`${origin} ${origin} ${grid} ${grid}`}
+      viewBox={`${origin} ${origin} ${span} ${span}`}
       fill="none"
       stroke="currentColor"
       strokeWidth={diameter}
@@ -177,7 +227,7 @@ export function PixelIcon({
       }}
     >
       {children}
-      {playing ? <TwinklingDots mask={mask} grid={grid} /> : still}
+      {playing ? <TwinklingDots pattern={pattern} /> : still}
     </svg>
   );
 }

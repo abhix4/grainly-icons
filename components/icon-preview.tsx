@@ -29,7 +29,7 @@ interface IconPreviewProps {
   onClose: () => void;
 }
 
-const sizes = [24, 32, 48, 64, 96];
+const sizes = [16, 20, 24, 32, 40, 48, 64, 96];
 const colors = {
   Inherit: "currentColor",
   Orange: "#ff5015",
