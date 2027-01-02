@@ -431,8 +431,10 @@ button { cursor: pointer; }
   margin:0 0 12px;
   border-radius: 12px;
   background-color: var(--surface);
-  background-image: radial-gradient(var(--control-line) 1px, transparent 1px);
-  background-size: 12px 12px;
+  background-image:
+    radial-gradient(circle, var(--surface) 22px, transparent 54px),
+    radial-gradient(var(--control-line) 1px, transparent 1px);
+  background-size: auto, 12px 12px;
   background-position: center;
 }
 .preview-heading > div { margin-right: auto; min-width: 0; }
@@ -460,9 +462,14 @@ button { cursor: pointer; }
 .save-preview[aria-pressed=true] { color: var(--brand); }
 .customize, .sizes, .swatches { display: flex; align-items: center; }
 .customize { flex-direction:column; gap:8px; }
-.sizes { font: 12px var(--font-mono); gap: 2px; color: var(--secondary-text); }
+.sizes {
+  width:min(100%, 320px);
+  font:12px var(--font-mono);
+  gap:2px;
+  color:var(--secondary-text);
+}
 .sizes > span { margin-left: 3px; }
-.sizes button { padding: 7px 9px; border-radius: 6px; }
+.sizes button { flex:1; min-width:0; padding: 8px 0; border-radius: 6px; }
 .sizes button:hover { color: var(--ink); background: var(--surface); }
 .sizes [aria-pressed=true] { color:var(--brand); background: var(--tint); }
 .swatches button { border-radius: 50%; padding: 6px; }
@@ -632,11 +639,12 @@ button { cursor: pointer; }
   .preview-design { grid-row:auto; }
   .preview-art { min-height:126px; }
   .customize { flex-direction:row; justify-content:space-between; flex-wrap:wrap; }
-  .sizes button { padding:9px 11px; }
+  .sizes button { padding:12px 0; }
   .swatches button { padding:10px; }
   .registry-option { font-size:12px; }
 }
 @media (max-width:570px) {
+  .customize { justify-content:center; }
   .grainly-grid { --columns:6; }
   .grainly-grid .icon-stage { border-radius:13px; }
   .tool-button { padding:0; width:44px; }
@@ -651,9 +659,8 @@ button { cursor: pointer; }
 }
 @media (max-width:460px) {
   .grainly-grid { --columns:5; }
-  /* Reserve the compact icon size before the gallery hydrates. */
+  /* The SVG renderer adapts its dot grid to this width. */
   .grainly-grid .icon-face svg:not(.saved-mark) { width:36px; height:36px; }
-  .customize { justify-content:center; }
   .swatches button { padding:8px 12px; }
   .nav-inner .grainly-github { padding:8px 12px; }
   .theme { width:37px; height:37px; margin-left:-9px; }

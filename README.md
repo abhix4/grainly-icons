@@ -71,7 +71,9 @@ export default function Example() {
 }
 ```
 
-Icons default to 50 pixels, inherit text color and accept SVG props such as `className` and `style`. For small icons, pass the final pixel size (for example, `size={24}`) so the renderer can adjust the grid and contrast. CSS scaling alone keeps the original grid. Decorative icons are hidden from screen readers. Pass an accessible label for standalone images, or label the button for an icon-only control.
+Icons default to 50 pixels, inherit text color and accept SVG props such as `className` and `style`. Use `size={16}` for a 16 px icon on the first render. After hydration, the pixel grid follows the displayed size, including CSS classes, relative units such as `1em`, and responsive changes.
+
+Decorative icons are hidden from screen readers. Pass an accessible label for standalone images, or label the button for an icon-only control.
 
 ## Run Grainly locally
 

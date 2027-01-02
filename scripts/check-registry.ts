@@ -57,16 +57,25 @@ for (const { title, icon } of ICON_LIST) {
 
 assert.match(registryTemplate, /^https?:\/\/[^\s"]+\/\{name\}\.json$/);
 // Smaller grids must keep the glyphs distinct, including before hydration.
-for (const size of [16, 20, 24, 32, 36, 40, 48]) {
+for (let size = 12; size <= 48; size++) {
   const shapes = new Set<string>();
   for (const { title, icon } of ICON_LIST) {
     const svg = renderToStaticMarkup(createElement(icon, { size }));
     const paths = [...svg.matchAll(/<path [^>]*d="([^"]+)"/g)].map((match) => match[1]);
     const label = `${title} at ${size}px`;
     assert.ok(paths.length > 0 && paths.length <= 3, label);
-    const grid = size <= 24 ? size : size / 2;
-    assert.ok(svg.includes(` ${grid} ${grid}"`), label);
-    assert.ok(svg.includes(`stroke-linecap="${size <= 24 ? "square" : "round"}"`), label);
+    const span = size < 28 ? size : size / 2;
+    assert.ok(svg.includes(` ${span} ${span}"`), label);
+    assert.ok(svg.includes(`stroke-linecap="${size < 28 ? "square" : "round"}"`), label);
+    // Every opacity layer of a symmetric glyph should be symmetric too.
+    if (size < 28 && title === "bell") {
+      for (const path of paths) {
+        const dots = new Set(path.split("h0"));
+        for (const [, x, y] of path.matchAll(/M(\d+) (\d+)h0/g)) {
+          assert.ok(dots.has(`M${size - 1 - Number(x)} ${y}`), label);
+        }
+      }
+    }
     const shape = paths.join("|");
     assert.ok(!shapes.has(shape), `Duplicate icon: ${label}`);
     shapes.add(shape);
@@ -77,5 +86,5 @@ assert.ok(searchRank("x", "x") < searchRank("box", "x"));
 assert.ok(Number.isFinite(searchRank("house", "home")));
 assert.equal(searchRank("heart", "home"), Infinity);
 console.log(
-  `Verified ${titles.length} icons at seven sizes, shadcn entries, both install formats, all four package managers and search.`,
+  `Verified ${titles.length} icons from 12 to 48 px, shadcn entries, both install formats, all four package managers and search.`,
 );

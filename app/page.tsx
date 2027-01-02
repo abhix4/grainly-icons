@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Bookmark, Search, SearchX, LayoutGrid, List, SlidersHorizontal, X } from "lucide-react";
 import { usePreference } from "@/hooks/use-preference";
 import IconPreview, { selectSnippet } from "@/components/icon-preview";
@@ -53,20 +53,7 @@ const icons = [...ICON_LIST].sort(
 const categories = ["All categories", ...CATEGORIES];
 const orders = ["Featured", "A to Z", "Z to A"];
 
-// Match the small-screen grid so dots line up with pixels after resizing.
-const smallGrid = "(max-width: 460px)";
-function watchGrid(update: () => void) {
-  const media = window.matchMedia(smallGrid);
-  media.addEventListener("change", update);
-  return () => media.removeEventListener("change", update);
-}
-
 export default function Page() {
-  const gridSize = useSyncExternalStore(
-    watchGrid,
-    () => window.matchMedia(smallGrid).matches ? 36 : 40,
-    () => 40,
-  );
   const library = useRef<HTMLElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -374,7 +361,6 @@ export default function Page() {
                 icon={icon}
                 title={title}
                 list={list}
-                size={list ? 32 : gridSize}
                 active={active === title}
                 selected={title === selected?.title}
                 onNavigate={setCursor}

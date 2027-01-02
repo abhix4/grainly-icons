@@ -13,7 +13,6 @@ interface IconBoxProps {
   icon: ElementType;
   title: string;
   list: boolean;
-  size: number;
   saved: boolean;
   active: boolean;
   selected: boolean;
@@ -27,7 +26,6 @@ export default memo(function IconBox({
   icon: Icon,
   title,
   list,
-  size,
   active,
   selected,
   onNavigate,
@@ -69,7 +67,7 @@ export default memo(function IconBox({
           transition={{ type: "spring", stiffness: 720, damping: 18, mass: 0.38 }}
         >
           <PixelIconCardHoverContext.Provider value={playing}>
-            <Icon size={size} />
+            <Icon size={list ? 32 : 40} />
           </PixelIconCardHoverContext.Provider>
           {!list && saved && <Bookmark className="saved-mark" size={12} fill="currentColor" />}
         </motion.span>
